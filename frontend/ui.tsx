@@ -48,6 +48,7 @@ export const groups = [
   "Euler & Hamilton",
   "Minimum Spanning Tree",
   "Maximum Flow & Minimum Cut",
+  "Duyệt đồ thị & Euler",
 ];
 export const duration = (s: number) =>
   [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]

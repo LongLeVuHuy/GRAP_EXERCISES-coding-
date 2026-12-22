@@ -18,19 +18,35 @@ def inspect_code(code, template, imports=False):
         return ("CE", e.msg, e.lineno)
     except Exception as e:
         return ("CE", str(e), 1)
-    if any(not isinstance(item, ast.FunctionDef) for item in tree.body):
+    target = ast.parse(template).body[0]
+
+    def deque_import(node):
+        return (
+            target.name == "bfs"
+            and isinstance(node, ast.ImportFrom)
+            and node.module == "collections"
+            and node.level == 0
+            and len(node.names) == 1
+            and node.names[0].name == "deque"
+        )
+
+    if any(
+        not isinstance(item, ast.FunctionDef) and not deque_import(item)
+        for item in tree.body
+    ):
         return (
             "RV",
             "Chỉ nộp định nghĩa hàm, không import hoặc gọi hàm ở cấp tệp.",
             next(
                 item.lineno
                 for item in tree.body
-                if not isinstance(item, ast.FunctionDef)
+                if not isinstance(item, ast.FunctionDef) and not deque_import(item)
             ),
         )
-    target = ast.parse(template).body[0]
     found = False
     for node in ast.walk(tree):
+        if deque_import(node):
+            continue
         if (
             isinstance(node, ast.FunctionDef)
             and node in tree.body

@@ -111,7 +111,10 @@ function App() {
     put({ ...data, options: { ...data.options, [id]: v } });
     await api("options/" + id, v, "PUT");
   }
-  const ps = list.map((p) => {
+  const ps = [
+    ...list,
+    ...(exam ? [] : (data.review || []).filter((x) => x.id === page)),
+  ].map((p) => {
     const h = data.history.filter((s) => s.pid === p.id),
       best = Math.max(0, ...h.map((s) => s.score));
     return {
@@ -202,6 +205,12 @@ function App() {
           <div className="grow" />
           {exam && (
             <>
+              {exam.mode === "mock" && (
+                <span>
+                  Câu {exam.ids.indexOf(page) + 1}/5 ·{" "}
+                  {exam.ids.indexOf(page) < 2 ? "Ôn tập" : "Biến thể"}
+                </span>
+              )}
               <Select value={page} list={exam.ids} set={nav} />
               <b className="amber">
                 {exam.state === "running"
@@ -616,39 +625,96 @@ function Stats({ ps, data, nav }: any) {
 function Exams({ ps, data, nav }: any) {
   const [group, G] = use(""),
     [ids, I] = use<string[]>([]),
-    [minutes, M] = use("60"),
+    [mock, mode] = use(true),
+    [minutes, M] = use("90"),
     [count, C] = use("1");
   const f = ps.filter((p) => !group || group === p.group);
   return (
     <>
       <h1>Thi thử</h1>
       <div className="card">
-        <h3>Chọn bài hoặc để trống để bốc ngẫu nhiên</h3>
         <div className="row">
-          <Select
-            label="Mọi nhóm"
-            list={groups}
-            value={group}
-            set={(v) => {
-              G(v);
-              I([]);
-              C("1");
-            }}
-          />
+          <button
+            className={mock ? "primary" : ""}
+            aria-pressed={mock}
+            onClick={() => mode(true)}
+          >
+            Đề tổng hợp
+          </button>
+          <button
+            className={!mock ? "primary" : ""}
+            aria-pressed={!mock}
+            onClick={() => mode(false)}
+          >
+            Tự chọn
+          </button>
+        </div>
+        {mock ? (
+          <>
+            <h2 className="exam-title">5 câu tăng dần độ khó</h2>
+            <ol className="exam-plan">
+              <li>
+                <b>Ôn tập</b>Duyệt đồ thị bằng BFS hoặc DFS
+              </li>
+              <li>
+                <b>Ôn tập</b>Phân loại đồ thị hoặc kiểm tra đường đi Euler
+              </li>
+              <li>
+                <b>Biến thể</b>Dùng cách duyệt còn lại để kiểm tra liên thông và
+                đường Hamilton
+              </li>
+              <li>
+                <b>Biến thể</b>Tìm đường ngắn nhất và hai cây khung bằng
+                Dijkstra, Prim, Kruskal
+              </li>
+              <li>
+                <b>Biến thể</b>Tìm luồng cực đại và lát cắt nhỏ nhất trên mạng
+                đã chỉnh
+              </li>
+            </ol>
+            <p>
+              Mỗi câu chiếm 20% tổng điểm. Trong giờ thi chỉ được chạy ba ví dụ.
+              Hết giờ, hệ thống tự nộp bản nháp.
+            </p>
+          </>
+        ) : (
+          <h3>
+            Chọn tối đa 5 bài hoặc để trống để bốc ngẫu nhiên · {ids.length}/5
+          </h3>
+        )}
+        <div className="row">
+          {!mock && (
+            <Select
+              label="Mọi nhóm"
+              list={groups}
+              value={group}
+              set={(v) => {
+                G(v);
+                I([]);
+                C("1");
+              }}
+            />
+          )}
           <Select list={[30, 45, 60, 90, 120]} value={minutes} set={M} /> phút{" "}
-          {!ids.length && (
+          {!mock && !ids.length && (
             <>
-              <Select list={f.map((_, i) => i + 1)} value={count} set={C} /> bài
+              <Select
+                list={f.slice(0, 5).map((_, i) => i + 1)}
+                value={count}
+                set={C}
+              />{" "}
+              bài
             </>
           )}
           <button
             className="primary"
             onClick={async () => {
               let e = await api("exams", {
-                group,
-                ids,
+                mode: mock ? "mock" : "custom",
+                group: mock ? "" : group,
+                ids: mock ? [] : ids,
                 minutes: +minutes,
-                count: +count,
+                count: mock ? 5 : +count,
               });
               nav(e.ids[0]);
               location.reload();
@@ -658,31 +724,36 @@ function Exams({ ps, data, nav }: any) {
           </button>
         </div>
         <div className="grid2">
-          {f.map((p) => (
-            <label key={p.id}>
-              <input
-                type="checkbox"
-                checked={ids.includes(p.id)}
-                onChange={(e) =>
-                  I(
-                    e.target.checked
-                      ? [...ids, p.id]
-                      : ids.filter((x) => x !== p.id),
-                  )
-                }
-              />{" "}
-              {p.id} · {p.title}
-            </label>
-          ))}
+          {!mock &&
+            f.map((p) => (
+              <label key={p.id}>
+                <input
+                  type="checkbox"
+                  disabled={ids.length >= 5 && !ids.includes(p.id)}
+                  checked={ids.includes(p.id)}
+                  onChange={(e) =>
+                    I(
+                      e.target.checked
+                        ? [...ids, p.id]
+                        : ids.filter((x) => x !== p.id),
+                    )
+                  }
+                />{" "}
+                {p.id} · {p.title}
+              </label>
+            ))}
         </div>
       </div>
       {[...data.exams].reverse().map((e) => {
-        const f = data.history.filter((s) => s.exam === e.id),
+        const f = data.history
+            .filter((s) => s.exam === e.id)
+            .sort((a, b) => e.ids.indexOf(a.pid) - e.ids.indexOf(b.pid)),
           avg = f.reduce((a, s) => a + s.score, 0) / f.length;
         return (
           <div className="card" key={e.id}>
             <h3>
-              {date(e.end)} · {avg.toFixed(1)}/100 · {(avg / 10).toFixed(2)}/10
+              {e.mode === "mock" ? "Đề tổng hợp" : "Tự chọn"} · {date(e.end)} ·{" "}
+              {avg.toFixed(1)}/100 · {(avg / 10).toFixed(2)}/10
             </h3>
             {f.map((s) => (
               <button key={s.id} onClick={() => nav(s.pid, s)}>
@@ -693,7 +764,10 @@ function Exams({ ps, data, nav }: any) {
                     .reduce((a, k) => a + data.sessions[k], 0),
                 )}{" "}
                 {s.failed
-                  ? "Cần ôn " + ps.find((x) => x.id === s.pid).group
+                  ? "Cần ôn " +
+                    (ps.find((x) => x.id === s.pid)?.group ||
+                      data.review?.find((x) => x.id === s.pid)?.title ||
+                      s.pid)
                   : ""}
               </button>
             ))}

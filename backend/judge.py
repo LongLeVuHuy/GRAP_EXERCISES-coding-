@@ -5,6 +5,23 @@ from .engine import inspect_code, run, unpack, TIME, MEM, SIZE
 WEIGHTS = {"Basic": 2, "Normal": 2, "Edge Cases": 2, "Random": 2, "Challenge": 2}
 
 
+class Infinity(ast.NodeTransformer):
+    def visit_Name(self, node):
+        return ast.Constant(math.inf) if node.id == "inf" else node
+
+    def visit_Call(self, node):
+        if (
+            isinstance(node.func, ast.Name)
+            and node.func.id == "float"
+            and not node.keywords
+            and len(node.args) == 1
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value == "inf"
+        ):
+            return ast.Constant(math.inf)
+        return node
+
+
 def parse(pid, text):
     if len(text) > 16000:
         raise ValueError("Input quá dài")
@@ -19,6 +36,8 @@ def parse(pid, text):
         k = s.targets[0].id
         if k in args:
             raise ValueError("Trùng tham số")
+        if k == "distance":
+            s.value = Infinity().visit(s.value)
         for node in ast.walk(s.value):
             if isinstance(node, ast.Dict):
                 keys = [ast.literal_eval(key) for key in node.keys]
@@ -76,7 +95,7 @@ def visual(pid, args, val, after):
     nodes = []
     try:
         left, right = [], []
-        if pid.startswith("EH"):
+        if pid.startswith("EH") or pid in ("D01", "T05"):
             nodes = args.get("path", val)
         if pid.startswith("MST"):
             edges = args.get("edges", [(args["u"], args["v"])] if "u" in args else [])
@@ -140,7 +159,8 @@ def preview(pid, args):
     e, a = bank.solve(pid, args)
     return dict(
         input=show(args),
-        expected=repr(e) + ("\n" + show(a) if pid in ("G10", "G15") else ""),
+        expected=repr(e)
+        + ("\n" + show(a) if pid in ("G10", "G15", "D04", "D05", "D06") else ""),
         base=visual("G00" if pid != "G10" else pid, args, None, args),
         ref=visual(pid, args, e, a),
     )
@@ -157,7 +177,9 @@ def diagnose(pid, c, r):
     actual = "—"
     if status == "OK":
         v, b = unpack(r["value"]), unpack(r["after"])
-        actual = repr(v) + ("\n" + show(b) if pid in ("G10", "G15") else "")
+        actual = repr(v) + (
+            "\n" + show(b) if pid in ("G10", "G15", "D04", "D05", "D06") else ""
+        )
         status, msg = bank.validate(pid, args, v, b, r["alias"])
         x["user"] = visual(pid, args, v, b)
         if status != "AC":
@@ -196,7 +218,7 @@ def diagnose(pid, c, r):
     g = next(iter(args.values()))
     if c["group"] == "Edge Cases":
         tags.append("Điều kiện biên")
-    if pid != "G10" and not pid.startswith("EH"):
+    if all(isinstance(row, dict) for row in g.values()):
         weights = [w for row in g.values() for w in row.values()]
         if 0 in weights and pid < "G12":
             tags.append("Cạnh trọng số 0")
@@ -253,7 +275,7 @@ def diagnose(pid, c, r):
             "MF01": "Có thể bạn đã đi qua cạnh có sức chứa bằng 0 hoặc quên thêm nguồn.",
             "MF02": "Kiểm tra xem có cộng nhầm các cạnh đi ngược từ T sang S hay không.",
             "MF03": "Có thể bạn đang cộng sức chứa trên đồ thị dư. Hãy tính lại trên graph ban đầu.",
-        }[pid]
+        }.get(pid, bank.problems[pid]["hints"][0])
     if status == "IT":
         cause = (
             "Kiểm tra kiểu dữ liệu sau return ở mỗi nhánh, kể cả trường hợp đặc biệt."

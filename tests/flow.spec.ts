@@ -25,7 +25,7 @@ test("Docker, Monaco, persistence, graphs, custom, stress and exam", async ({
   ).history.filter((s) => s.pid === "G01").length;
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator("tbody tr")).toHaveCount(27);
+  await expect(page.locator("tbody tr")).toHaveCount(40);
   await page.screenshot({ path: "docs/images/library.png" });
   await page.getByText("G01", { exact: true }).click();
   await paste(
@@ -74,6 +74,7 @@ test("Docker, Monaco, persistence, graphs, custom, stress and exam", async ({
   }
   await page.goto("/");
   await btn("Thi thử");
+  await btn("Tự chọn");
   await page.getByText("G01 · Dijkstra Shortest Path").click();
   await btn("Bắt đầu thi");
   await expect(page.locator(".monaco-editor").first()).toBeVisible();
@@ -139,7 +140,7 @@ test("Visual editor, dashboard, saved history and settings", async ({
   await button("Lịch sử").click();
   await expect(page.locator("h1")).toContainText("Lịch sử");
   await button("Cài đặt").click();
-  await expect(page.getByRole("checkbox")).toHaveCount(27);
+  await expect(page.getByRole("checkbox")).toHaveCount(40);
   await button("Đổi giao diện").click();
   await expect(page.locator(".app")).toHaveClass(/light/);
 });

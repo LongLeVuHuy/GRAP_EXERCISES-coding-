@@ -342,9 +342,12 @@ export default function Workspace({
                     <h3>Dữ liệu vào</h3>
                     <p>{p.constraints}</p>
                     <p>
-                      Viết hàm và các hàm hỗ trợ. Không dùng input(), print()
-                      hoặc import. Chỉ nộp định nghĩa hàm.{" "}
-                      {id === "G10" || id === "G15"
+                      Chỉ nộp hàm chính và các hàm hỗ trợ. Không dùng input(),
+                      print() hay viết sẵn đáp án.{" "}
+                      {id === "T01"
+                        ? "Chỉ được dùng from collections import deque (có thể đặt bí danh)."
+                        : "Không dùng import."}{" "}
+                      {["G10", "G15", "D04", "D05", "D06"].includes(id)
                         ? "Cập nhật đối tượng đầu vào theo đề."
                         : "Giữ nguyên đầu vào."}
                     </p>

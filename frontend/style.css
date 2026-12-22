@@ -547,8 +547,36 @@ aside {
   white-space: normal;
   padding: 12px 16px;
 }
-.topics .topic:nth-child(n + 5) {
-  grid-column: span 4;
+.t7 {
+  --tone: #f59e0b;
+}
+.exam-title {
+  margin: 20px 0 12px;
+}
+.exam-plan {
+  counter-reset: question;
+  border-top: 1px solid var(--line);
+}
+.exam-plan li {
+  display: grid;
+  grid-template-columns: 42px 90px 1fr;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+}
+.exam-plan li::before {
+  counter-increment: question;
+  content: counter(question, decimal-leading-zero);
+  font-family: "JetBrains Mono", monospace;
+  color: var(--sub);
+}
+.exam-plan b {
+  color: var(--blue);
+  font-size: 13px;
+}
+.exam-plan li:nth-child(n + 3) b {
+  color: var(--green);
 }
 .topics .topic b {
   font-size: 15px;

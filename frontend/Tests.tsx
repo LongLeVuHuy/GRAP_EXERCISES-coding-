@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState as use } from "react";
 import cytoscape from "cytoscape";
 import { api, percent, Bar, Select } from "./ui";
+const plain = (p) => /^(T|EH|X3)/.test(p.id);
 const mst = (p) =>
+  plain(p) ||
+  p.id.startsWith("X4") ||
   ["Prim", "Kruskal", "Minimum Spanning Tree", "Euler & Hamilton"].includes(
     p.group,
   );
@@ -229,11 +232,18 @@ function Visual({ p, X }: any) {
         .join(", ") +
       "}";
     const vals = {
+      distance:
+        "{" +
+        names
+          .map((x) => x + ": " + (x === start ? "0" : "float('inf')"))
+          .join(", ") +
+        "}",
+      parent: "{" + names.map((x) => x + ": None").join(", ") + "}",
       edges: "[]",
       u: start,
       v: end,
       S: "{" + start + "}",
-      graph: p.id.startsWith("EH") ? adjacency : dict,
+      graph: plain(p) ? adjacency : dict,
       residual: dict,
       start,
       end,
@@ -260,9 +270,7 @@ function Visual({ p, X }: any) {
       if (names.length < 10) G({ ...graph, [names.length]: {} });
       return;
     }
-    const w = p.id.startsWith("EH")
-      ? "1"
-      : prompt("Trọng số " + u + " → " + v, "1");
+    const w = plain(p) ? "1" : prompt("Trọng số " + u + " → " + v, "1");
     if (!w || !Number.isSafeInteger(+w)) return;
     const next = structuredClone(graph);
     next[u][v] = +w;
@@ -329,7 +337,7 @@ export function Custom({ p, text, X, run, busy, refresh, data, path }: any) {
   }
   return (
     <>
-      {p.id !== "G10" && (
+      {!["G10", "D03", "D04", "D07"].includes(p.id) && (
         <button onClick={() => V(!v)}>{v ? "Text Mode" : "Visual Mode"}</button>
       )}
       {v && <Visual {...{ p, X }} />}
@@ -626,7 +634,7 @@ function Detail({ p, d, run, jump, busy, exam, refresh, path, X, T, L }: any) {
           </button>
         </>
       )}
-      {!exam && p.id !== "G10" && (
+      {!exam && !["G10", "D03", "D04", "D07"].includes(p.id) && (
         <>
           <button onClick={() => V(!visible)}>Đồ thị</button>
           {visible && <Graph p={p} d={d} />}

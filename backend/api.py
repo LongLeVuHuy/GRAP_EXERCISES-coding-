@@ -105,7 +105,7 @@ def health():
 @app.get("/api/problems")
 def listing():
     e = active()
-    return [public(p) for p in (e["ids"] if e else bank.problems)]
+    return [public(p) for p in (e["ids"] if e else bank.practice)]
 
 
 @app.get("/api/problems/{p}")
@@ -199,6 +199,9 @@ def dashboard():
     h = [r for r in history() if r["mode"] == "submit"]
     return dict(
         history=h,
+        review=[
+            public(p) for p in sorted({s["pid"] for s in h if s["pid"].startswith("X")})
+        ],
         stress=[s for s in history() if s["mode"] == "stress-test"],
         options=rows("settings"),
         sessions=rows("practice_sessions"),
@@ -365,25 +368,44 @@ class Exam(BaseModel):
     minutes: Literal[30, 45, 60, 90, 120]
     ids: list[str] = []
     group: str = ""
-    count: int = Field(ge=1, le=len(bank.problems))
+    count: int = Field(default=5, ge=1, le=5)
+    mode: Literal["mock", "custom"] = "custom"
 
 
 @app.post("/api/exams")
 def start(b: Exam):
     if active():
         raise HTTPException(409, "Đang thi")
-    choices = [
-        p for p, v in bank.problems.items() if not b.group or b.group == v["group"]
-    ]
-    ids = b.ids or random.sample(choices, b.count)
-    if len(set(ids)) != len(ids) or not set(ids) <= set(choices):
-        raise ValueError("Danh sách bài không hợp lệ")
+    if b.mode == "mock":
+        if b.ids or b.group or b.count != 5:
+            raise ValueError("Đề tổng hợp gồm đúng 5 câu do hệ thống chọn.")
+        ids = bank.foundations.mock(random)
+    else:
+        choices = [
+            p
+            for p in bank.practice
+            if not b.group or bank.problems[p]["group"] == b.group
+        ]
+        if (
+            len(b.ids) > 5
+            or len(set(b.ids)) != len(b.ids)
+            or not set(b.ids) <= set(choices)
+            or not b.ids
+            and b.count > len(choices)
+        ):
+            raise ValueError("Chọn từ 1 đến 5 bài trong nhóm.")
+        ids = b.ids or random.sample(choices, b.count)
     k = uid()
     return save(
         "exams",
         k,
         dict(
-            id=k, ids=ids, end=time.time() + 60 * b.minutes, state="running", scores={}
+            id=k,
+            mode=b.mode,
+            ids=ids,
+            end=time.time() + 60 * b.minutes,
+            state="running",
+            scores={},
         ),
     )
 

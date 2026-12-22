@@ -12,16 +12,20 @@ npm.cmd run build
 npm.cmd test
 ```
 
-Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db riêng trong thư mục tạm của Windows. Ba ảnh hướng dẫn trong docs/images được chụp lại khi chạy trọn bộ Playwright. Kiểm tra thay đổi ảnh trước khi commit. Không đưa bản sao SQLite hoặc JSON lịch sử vào Git.
+Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db riêng trong thư mục tạm của Windows. Các ảnh hướng dẫn trong docs/images được chụp lại khi chạy trọn bộ Playwright. Kiểm tra thay đổi ảnh trước khi commit. Không đưa bản sao SQLite hoặc JSON lịch sử vào Git.
 
 ## Luồng thực thi
 
 1. frontend/Workspace.tsx lưu nháp và gửi mã qua API cùng origin. backend/api.py lấy bộ test, trả ID công việc và cung cấp tiến độ. Client lấy kết quả cuối một lần qua GET /api/jobs/{id}.
-2. backend/bank.py đăng ký bài và lấy chữ ký trực tiếp từ hàm Python. G01–G16 dùng problems/reference.py và problems/generator.py. EH dùng problems/eh. MST và MF dùng problems/advanced. Chỉ các hàm hỗ trợ liệt kê trong advanced.helpers được cấp cho bài tương ứng.
+2. backend/bank.py đăng ký bài và lấy chữ ký trực tiếp từ hàm Python. G01–G16 dùng problems/reference.py và problems/generator.py. EH dùng problems/eh. MST và MF dùng problems/advanced. T, D và các biến thể X dùng problems/foundations. Hàm hỗ trợ được chọn theo mã bài trong advanced và foundations. Chỉ T01 cho phép nhập deque từ collections, được kiểm tra ở cả AST và runner.
 3. backend/engine.py kiểm tra AST và prototype. Docker chạy worker bằng user không phải root, tắt mạng, hệ thống tệp chỉ đọc, bỏ Linux capabilities, không mount ổ đĩa hay Docker socket. Một container chạy một lượt chấm. Mỗi test dùng tiến trình con riêng. Runner chỉ nhận code, tên hàm, giới hạn, hàm hỗ trợ được phép và từng input.
 4. runner/wire.py bảo toàn dict với khóa số, set, tuple, list, bool, None và vô cực. backend/judge.py dùng validator ở host, kiểm tra trạng thái sau khi gọi hàm, chấm từng ca, tạo dữ liệu minh họa và loại dữ liệu nhạy cảm của nhóm Hidden trước khi ghi kết quả.
 5. backend/db.py dùng SQLAlchemy và SQLite. Chỉ hai bảng đề và bộ test được cập nhật từ mã nguồn khi nạp ứng dụng. Trong chế độ thi, nháp gắn với ID phiên, server kiểm tra thời hạn, ẩn gợi ý và chặn truy cập lời giải.
 6. `POST /api/problems/{id}/trace` phân tích input bằng cùng bộ kiểm tra literal và ràng buộc như Custom Test. `problems/trace.py` tạo trạng thái cho từng bước, chuyển G01–G16 cho `problems/classic_trace.py`. Mỗi trạng thái giữ bản chụp đỉnh, cạnh và thông tin giải thích. Bảng khoảng cách, mã thành phần, ma trận và kết quả cuối chỉ được thêm khi phù hợp. `frontend/DryRun.tsx` hiển thị độc lập trong tab Mô phỏng và trong phần lời giải. API bị khóa trong phiên thi.
+
+## Cấu trúc đề tổng hợp
+
+`POST /api/exams` với `{"mode":"mock","minutes":90}` tạo năm câu theo `problems.foundations.mock`. Bốn lựa chọn độc lập ở vị trí 1, 2, 4 và 5 cho 16 tổ hợp. Câu 3 phụ thuộc vào câu 1. Chế độ `custom` giữ tương thích với yêu cầu cũ và giới hạn 5 bài. Máy chủ lưu thứ tự mã câu trong phiên. Danh mục luyện tập chỉ đọc `bank.practice`. Dashboard trả thông tin biến thể đã nộp ở trường `review` để xem lại từ lịch sử.
 
 ## Khởi động trên Windows
 

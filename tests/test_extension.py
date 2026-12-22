@@ -54,13 +54,15 @@ def test_sandbox_failures(pid):
         assert inspect_code(template.replace("pass", op), template)[0] == "RV"
     arg = next(iter(suite[0]["args"]))
     for stmt, status in [
-        (arg + ".clear()", "IM"),
-        ('return "wrong"', "IT"),
+        (arg + ".clear()", "WA" if pid == "D04" else "IM"),
+        ('return "wrong"', "WA" if pid in ("D03", "D06") else "IT"),
         ("pass", "IT"),
         ('raise ValueError("x")', "RE"),
         ("while True: pass", "TLE"),
         ("f()", "RE"),
     ]:
+        if pid in ("D04", "D05", "D06") and stmt in ('return "wrong"', "pass"):
+            status = "WA"
         code = template.replace("pass", stmt) + "\ndef f():\n    f()\n"
         r = judge.grade(pid, code, suite, {})
         assert r["status"] == status, (pid, stmt, r["status"])

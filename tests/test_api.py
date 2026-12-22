@@ -122,3 +122,46 @@ def test_stress_large():
         for i in range(1000)
     ]
     assert judge.grade("G02", bank.solution("G02"), cases, {})["passed"] == 1000
+
+
+def test_mock(client):
+    bank_list = {p["id"]: p for p in client.get("/api/problems").json()}
+    assert len(bank_list) == 40
+    for payload in [
+        dict(count=6),
+        dict(ids=list(bank_list)[:6]),
+        dict(ids=["X3B"]),
+        dict(mode="mock", count=4),
+        dict(mode="mock", ids=["G01"]),
+    ]:
+        assert (
+            client.post("/api/exams", json=dict(minutes=90, **payload)).status_code
+            == 422
+        )
+    e = client.post("/api/exams", json=dict(minutes=90, mode="mock")).json()
+    items = client.get("/api/problems").json()
+    assert [x["id"] for x in items] == e["ids"]
+    for i, p in enumerate(items):
+        pid = p["id"]
+        assert "hints" not in p
+        if i < 2:
+            assert p == {
+                k: v for k, v in bank_list[pid].items() if k not in ("hints", "edges")
+            }
+        else:
+            assert pid not in bank_list
+        assert (
+            client.put(
+                "/api/drafts/" + pid + "?scope=" + e["id"],
+                json={"code": bank.solution(pid)},
+            ).status_code
+            == 200
+        )
+    client.post("/api/exams/" + e["id"] + "/finish")
+    wait_for(lambda: db.get("exams", e["id"])["state"] == "finished")
+    data = client.get("/api/dashboard").json()
+    assert {s["pid"]: s["score"] for s in data["history"]} == dict.fromkeys(
+        e["ids"], 100
+    )
+    assert {x["id"] for x in data["review"]} == set(e["ids"][2:])
+    assert len(client.get("/api/problems").json()) == 40

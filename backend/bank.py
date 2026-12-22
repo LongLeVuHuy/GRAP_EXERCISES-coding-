@@ -140,6 +140,17 @@ def diff(a, b, pos=""):
 
 def validate(id, args, actual, after_args, alias=False):
     v, t = solve(id, args)
+    if providers.get(id) is foundations:
+        mutable = foundations.updates.get(id, [])
+        for k in args:
+            if k not in mutable and (d := diff(args[k], after_args[k], k)):
+                return "IM", d
+        if d := diff(t, after_args, "input"):
+            return "WA", "Kiểm tra cập nhật tại chỗ. " + d
+        if type(v) is not type(actual):
+            return "IT", f"Cần {type(v).__name__}, nhận {type(actual).__name__}"
+        d = diff(v, actual, "output")
+        return ("WA", d) if d else ("AC", "")
     d = diff(t, after_args, "input")
     if d:
         if id in ("G10", "G15"):
@@ -269,9 +280,9 @@ for file in sorted(root.glob("g*/metadata.json")):
             )
         )
 
-from problems import eh, advanced
+from problems import eh, advanced, foundations
 
-for provider in (eh, advanced):
+for provider in (eh, advanced, foundations):
     for pid, item in provider.problems.items():
         if pid in problems:
             raise ValueError(f"Trùng mã {pid}")
@@ -280,7 +291,12 @@ for provider in (eh, advanced):
         funcs[pid] = provider.funcs[pid]
 
 
+practice = [p for p in problems if not p.startswith("X")]
+
+
 def provided(pid):
+    if providers.get(pid) is foundations:
+        return foundations.provided(pid)
     if pid not in ("MF03", "MST02", "MST03"):
         return ""
     return "\n\n".join(inspect.getsource(fn) for fn in advanced.helpers(pid))

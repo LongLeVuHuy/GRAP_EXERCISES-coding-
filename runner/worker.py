@@ -1,4 +1,14 @@
 import builtins
+from collections import deque
+from types import SimpleNamespace
+
+
+def only_deque(module, globals=None, locals=None, fromlist=(), level=0):
+    if module == "collections" and fromlist == ("deque",) and level == 0:
+        return SimpleNamespace(deque=deque)
+    raise ImportError(module)
+
+
 import os, resource, sys, time, json, signal, traceback
 from wire import pack, unpack
 
@@ -18,6 +28,8 @@ def child(fd, out, args):
     signal.signal(signal.SIGXFSZ, signal.SIG_DFL)
     try:
         ns = {"__name__": "submission", "__builtins__": allowed.copy()}
+        if name == "bfs":
+            ns["__builtins__"]["__import__"] = only_deque
         exec(helpers, ns)
         exec(program, ns)
         a = next(iter(args.values()))
