@@ -4,7 +4,7 @@
 
 ## Chạy kiểm thử
 
-Chạy setup.bat trước. Cần Docker Engine và image graphjudge:2 cho pytest tích hợp. Playwright dùng Google Chrome đã cài trên máy và khởi động server thử nghiệm ở cổng 8791.
+Chạy `start.bat` để chuẩn bị môi trường. Dùng `setup.bat` khi muốn buộc cài lại dependencies và build lại. Cần Docker Engine và image graphjudge:2 cho pytest tích hợp. Playwright dùng Google Chrome đã cài trên máy và khởi động server thử nghiệm ở cổng 8791.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -21,7 +21,14 @@ Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db ri
 3. backend/engine.py kiểm tra AST và prototype. Docker chạy worker bằng user không phải root, tắt mạng, hệ thống tệp chỉ đọc, bỏ Linux capabilities, không mount ổ đĩa hay Docker socket. Một container chạy một lượt chấm. Mỗi test dùng tiến trình con riêng. Runner chỉ nhận code, tên hàm, giới hạn, hàm hỗ trợ được phép và từng input.
 4. runner/wire.py bảo toàn dict với khóa số, set, tuple, list, bool, None và vô cực. backend/judge.py dùng validator ở host, kiểm tra trạng thái sau khi gọi hàm, chấm từng ca, tạo dữ liệu minh họa và loại dữ liệu nhạy cảm của nhóm Hidden trước khi ghi kết quả.
 5. backend/db.py dùng SQLAlchemy và SQLite. Chỉ hai bảng đề và bộ test được cập nhật từ mã nguồn khi nạp ứng dụng. Trong chế độ thi, nháp gắn với ID phiên, server kiểm tra thời hạn, ẩn gợi ý và chặn truy cập lời giải.
-6. problems/trace.py tạo chuỗi trạng thái từ thuật toán tham khảo. frontend/DryRun.tsx hiển thị sau xác nhận xem lời giải.
+6. `POST /api/problems/{id}/trace` phân tích input bằng cùng bộ kiểm tra literal và ràng buộc như Custom Test. `problems/trace.py` tạo trạng thái cho từng bước, chuyển G01–G16 cho `problems/classic_trace.py`. Mỗi trạng thái giữ bản chụp đỉnh, cạnh và thông tin giải thích. Bảng khoảng cách, mã thành phần, ma trận và kết quả cuối chỉ được thêm khi phù hợp. `frontend/DryRun.tsx` hiển thị độc lập trong tab Mô phỏng và trong phần lời giải. API bị khóa trong phiên thi.
+
+## Khởi động trên Windows
+
+- `start.bat` gọi `scripts/python.bat` để tìm Python 3.12 hoặc đề nghị cài qua WinGet. Mọi phần mềm hệ thống cài qua WinGet đều có câu hỏi xác nhận.
+- `launch.py --prepare` gọi `scripts/prepare.py` trước khi mở server. Script lưu dấu nhận dạng nội dung tệp trong `.venv/graphjudge-state.json`. Nếu requirements, package, mã frontend hoặc runner thay đổi, script chuẩn bị lại phần liên quan. Node.js chỉ cần khi build.
+- Nếu Docker Engine chưa chạy, script thử mở Docker Desktop và chờ Linux engine. Nếu không kết nối được, ứng dụng vẫn có thể mở để đọc đề và xem mô phỏng. Việc chạy bài làm luôn cần Docker.
+- `setup.bat` gọi cùng quá trình chuẩn bị với `--rebuild`. Sau khi sửa mã backend, dừng server bằng `stop.bat` rồi chạy lại `start.bat`.
 
 ## Thêm bài
 

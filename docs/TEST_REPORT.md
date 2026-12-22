@@ -7,8 +7,8 @@
 | Kiểm tra | Kết quả |
 | --- | --- |
 | setup.bat và build production | Thành công, TypeScript không báo lỗi |
-| Pytest | 139 qua, 1 cảnh báo về Starlette TestClient và httpx |
-| Playwright | 3 kịch bản qua ở 1366×768, 1600×1000 và 2560×1600 |
+| Pytest | 156 qua, 1 cảnh báo về Starlette TestClient và httpx |
+| Playwright | 4 kịch bản qua ở 1366×768, 1600×1000, 1600×1400 và 2560×1600 |
 | Lời giải tham khảo trong Docker | 27/27 đạt 100 điểm, tổng 1.900 test |
 | Đột biến chương trình trong Docker | 12/12 phiên bản sai mới và 11/11 phiên bản sai cũ bị phát hiện |
 | Dữ liệu cũ | Đối chiếu hai chiều 8 bảng người học trước và sau khởi động, không có hàng thay đổi |
@@ -41,18 +41,21 @@ Mỗi bài mới dùng 3 Sample, 12 Basic, 20 Edge Cases, 20 Hidden, 25 Random, 
 - Kiểm tra tập đỉnh, điều kiện bậc, tính liên thông và từng cạnh của đường Euler. Dùng phép liệt kê cho chu trình Hamilton, đối chiếu cây nhỏ bằng vét cạn hoặc NetworkX, kiểm tra lát cắt bằng cách liệt kê các tập chứa nguồn và loại đích. Chấp nhận đường đi, chu trình và lát cắt tối ưu khác mẫu.
 - Mỗi bài mới có kiểm thử thay đổi input, sai kiểu, thiếu return, ngoại lệ, lặp vô hạn, đệ quy vô hạn và import. Kiểm tra thời gian, bộ nhớ, đầu ra, cách ly trạng thái và dòng gây lỗi trong các bài kiểm thử runner.
 - Phiên bản sai gồm bỏ cạnh cuối, đổi or thành and, đếm riêng hai hướng của cạnh, nhầm số đỉnh và số cạnh, quên cạnh khép chu trình, bỏ quay lui, bỏ kiểm tra liên thông, so danh sách cạnh MST, sao chép nông, duyệt cạnh dư bằng 0, cộng sai chiều và tính sức chứa trên mạng dư.
-- Playwright nộp G01 sai rồi sửa đúng, tải lại, kiểm tra nháp, lịch sử, diff, stress, custom, G08, G11, G16 và thi thử. Kịch bản mở rộng nộp EH01, EH04, EH05, MST02, MST03, MF03, kiểm tra nhóm ẩn và các nút mô phỏng. Kịch bản còn lại kiểm tra tạo cạnh, cài đặt, dashboard và giao diện sáng.
+- Playwright nộp G01 sai rồi sửa đúng, tải lại, kiểm tra nháp, lịch sử, diff, stress, custom, G08, G11, G16 và thi thử. Kịch bản mở rộng nộp EH01, EH04, EH05, MST02, MST03, MF03, kiểm tra nhóm ẩn và các nút mô phỏng. Kịch bản thứ ba kiểm tra tạo cạnh, cài đặt, dashboard và giao diện sáng. Kịch bản thứ tư mở Mô phỏng trước khi xem lời giải ở đủ 27 bài, kiểm tra thanh bước, câu hỏi dự đoán, bảng khoảng cách, dữ liệu sửa tay và kết quả G01.
+- Kiểm tra trực tiếp API mô phỏng của cả 81 ví dụ trên server cục bộ. Mỗi ví dụ có từ 2 đến 26 bước.
+- G01–G16 được đối chiếu kết quả mô phỏng với lời giải chuẩn trên toàn bộ 800 ca. Kiểm tra riêng trạng thái component G10 và đồ thị dư G12, G15, G16. Có kiểm thử ngăn truy cập mô phỏng khi đang thi.
+- Đã chạy `start.bat` trên bản sao chỉ chứa tệp Git, không có .venv, dist, node_modules và SQLite. Server trả 27 bài, Docker sẵn sàng. Sau khi dừng và mở lại, tệp trạng thái chuẩn bị không bị ghi lại và không có bước cài đặt lại.
 
 ## Lỗi đã sửa trong lần mở rộng
 
 - ID test mới có ba chữ số từng bị đổi thành hai chữ số khi chấm. Bộ chấm hiện giữ ID từ generator.
 - Các giả định cũ về 16 bài, 4 nhóm và dictionary trọng số gây sai khi mở rộng. Cập nhật giới hạn thi, danh mục, điểm và cách vẽ adjacency list.
 - Ngăn lộ seed, input và đáp án qua kết quả của nhóm Hidden. Loại bỏ so sánh từng phần tử với một đáp án mẫu ở các bài chấp nhận nhiều đáp án.
-- Tách SQLite thử nghiệm khỏi dữ liệu người dùng và khỏi thư mục Playwright tự dọn. Chờ Monaco Diff sẵn sàng trước khi đóng để tránh lỗi vòng đời editor.
+- Tách SQLite thử nghiệm khỏi dữ liệu người dùng và khỏi thư mục Playwright tự dọn. Chờ Monaco Diff sẵn sàng trước khi đóng và vô hiệu hóa menu lề không cần thiết ở màn hình so sánh chỉ đọc. Chạy lại luồng đóng Diff rồi chuyển bài hai lần liên tiếp thành công.
 
 ## Giới hạn và hướng cải thiện
 
 - Đây là công cụ cá nhân. Mã nguồn và generator có trong repo công khai. Ca ẩn được che khỏi giao diện và phản hồi chấm, không thể bảo mật tuyệt đối trước người sở hữu máy. Chưa kiểm thử xâm nhập hoặc kiểm định cho dịch vụ nhiều người dùng.
 - AST và kết quả cuối không chứng minh được thuật toán đã sử dụng hoặc phát hiện hết hard-code và thay đổi được hoàn tác trước khi trả về. Thông tin chẩn đoán nguyên nhân chỉ mang tính gợi ý.
-- Mô phỏng từng bước dành cho 11 bài mới. Các bài cũ vẫn có hình đồ thị tĩnh tương tác khi phù hợp. Thời gian học là ước lượng. Chưa thử toàn bộ tổ hợp trình duyệt, phiên thi thực dài 120 phút hoặc cài mới trên máy Windows hoàn toàn trống.
-- Có thể bổ sung kiểm thử CI trên Linux, chuyển TestClient sang thư viện được Starlette khuyến nghị và mở rộng mô phỏng cho G01–G16.
+- Mô phỏng minh họa thuật toán tham khảo ở 27 bài. Câu hỏi dự đoán xuất hiện khi có một thay đổi đỉnh phù hợp. Thời gian học là ước lượng. Chưa thử toàn bộ tổ hợp trình duyệt, phiên thi thực dài 120 phút hoặc cài mới trên máy Windows hoàn toàn trống. Máy kiểm thử đã có Python, Node.js và Docker Desktop chạy ở chế độ Linux. Đã xác nhận các mã gói WinGet nhưng chưa cài lại ba phần mềm hệ thống trên máy mới.
+- Có thể bổ sung kiểm thử CI trên Linux, chuyển TestClient sang thư viện được Starlette khuyến nghị và kiểm thử tự động luồng cài đặt trên máy ảo Windows sạch.

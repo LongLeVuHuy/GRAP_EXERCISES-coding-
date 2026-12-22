@@ -1,53 +1,80 @@
 # GraphJudge
 
-**Luyện thuật toán đồ thị bằng Python trên Windows 11.** Chọn bài, viết hàm, chạy ví dụ rồi nộp để nhận điểm. Khi một test sai, bạn có thể xem điều kiện bị vi phạm, thử lại với dữ liệu riêng và so sánh hai lần nộp.
+**27 bài tập · 27 mô phỏng tương tác · 1.900 testcase · Python · Windows 11**
 
-**27 bài** · **1.900 testcase** · **7 nhóm thuật toán** · Giao diện tiếng Việt · Chạy cục bộ
+Chào bạn, mình là **Long**, đến từ Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. GraphJudge là dự án mình làm theo cách *vibe coding* để hỗ trợ việc học Lý thuyết đồ thị. Mình muốn có một nơi để vừa viết Python, vừa nhìn thấy thuật toán thay đổi đồ thị sau mỗi bước. Hy vọng bạn cũng sẽ dùng nó để thử một ý tưởng, tìm ra chỗ sai và tự giải thích vì sao lời giải đúng.
 
-[Cài đặt](#cài-đặt) · [Bài tập](#bài-tập) · [Luyện tập](#luyện-tập) · [Sao lưu](#sao-lưu) · [Xử lý lỗi](#xử-lý-lỗi) · [Kiểm thử](docs/TEST_REPORT.md)
-
-![Kho bài tập với bộ lọc theo thuật toán, độ khó và trạng thái](docs/images/library.png)
+[**Tải GraphJudge cho Windows (.zip)**](https://github.com/LongLeVuHuy/GRAP_EXERCISES-coding-/archive/refs/heads/main.zip) · [Cách chạy](#cài-đặt) · [Thử mô phỏng](#mô-phỏng-tương-tác) · [Bài tập](#bài-tập) · [Sao lưu](#sao-lưu) · [Xử lý lỗi](#xử-lý-lỗi)
 
 ## Cài đặt
 
-### 1. Chuẩn bị máy
+### Giải nén rồi nhấp đúp `start.bat`
 
-| Phần mềm | Dùng để | Kiểm tra trong PowerShell |
-| --- | --- | --- |
-| [Git cho Windows](https://git-scm.com/download/win) | Tải mã nguồn | `git --version` |
-| [Python 3.12](https://www.python.org/downloads/windows/) kèm Python Launcher | Chạy FastAPI và bộ chấm | `py -3.12 --version` |
-| [Node.js 24](https://nodejs.org/) kèm npm | Build giao diện React | `node -v` và `npm.cmd -v` |
-| [Docker Desktop](https://www.docker.com/products/docker-desktop/) với WSL 2 | Chạy bài làm trong Linux container | `docker info` |
+1. **Tải ZIP** bằng nút ở trên hoặc chọn **Code → Download ZIP** trên GitHub.
+2. Nhấp phải tệp ZIP, chọn **Extract All…** và mở thư mục chứa `README.md`. Đừng chạy trực tiếp bên trong tệp ZIP.
+3. Nhấp đúp **`start.bat`**. Lần đầu cần Internet. Khi được hỏi cài phần mềm còn thiếu, chọn **Y** nếu bạn đồng ý. Đợi trình duyệt mở [GraphJudge trên máy bạn](http://127.0.0.1:8787).
 
-Mở **Docker Desktop**, chọn Linux containers và chờ Docker Engine hoạt động. Cần Internet cho lần cài đầu. Sau đó có thể luyện tập offline với image đã tạo. Không cần tài khoản GraphJudge hay API key.
+**Những lần sau chỉ cần mở `start.bat`.** Khi học xong, nhấp đúp `stop.bat` để dừng server. Không cần tài khoản, API key hay chạy lệnh trong terminal.
 
-### 2. Tải và cài repo
+> **Muốn thử ngay?** Chọn **G01 → Mô phỏng → Ví dụ 2**. Bạn có thể đọc đề và xem mô phỏng ngay cả khi Docker chưa chạy. Để chạy bài Python, hãy đợi góc trên bên phải báo **Docker sẵn sàng**.
 
-Mở PowerShell tại thư mục bạn có quyền ghi và chạy lần lượt ba lệnh dưới đây.
+![Kho bài tập với bộ lọc theo thuật toán, độ khó và trạng thái](docs/images/library.png)
+
+<details>
+<summary><b>Lần đầu cài Docker trên Windows 11</b></summary>
+
+GraphJudge dùng **Docker Desktop** để chạy bài Python trong Linux container. Gói này có sẵn Docker CLI và Docker Engine. Chỉ tải CLI thì chưa đủ để chấm bài.
+
+1. Nếu `start.bat` đề nghị cài Docker Desktop qua WinGet, chọn **Y**. Bạn cũng có thể [tải trực tiếp Docker Desktop từ Docker](https://docs.docker.com/desktop/setup/install/windows-install/). Chọn đúng bản cho CPU của máy, thường là **Windows x86_64**.
+2. Mở trình cài đặt, dùng **WSL 2** cho Linux containers. Xác nhận quyền quản trị hoặc khởi động lại nếu Windows yêu cầu.
+3. Mở Docker Desktop lần đầu, đọc và xác nhận điều khoản nếu đồng ý. Chờ Docker Engine chạy. Nếu Docker yêu cầu cập nhật WSL, làm theo [hướng dẫn WSL của Microsoft](https://learn.microsoft.com/windows/wsl/install) và khởi động lại nếu được nhắc.
+4. Nếu vừa khởi động lại hoặc GraphJudge vẫn báo chưa sẵn sàng, nhấp đúp `start.bat` một lần nữa.
+
+</details>
+
+<details>
+<summary><b>Nếu máy thiếu WinGet, Python hoặc Node.js</b></summary>
+
+Script dùng [WinGet](https://learn.microsoft.com/windows/package-manager/winget/install) để đề nghị cài phần mềm còn thiếu. Nếu WinGet không có trên máy, cài [Python 3.12 kèm Python Launcher](https://www.python.org/downloads/windows/), [Node.js LTS](https://nodejs.org/) và Docker Desktop rồi mở lại `start.bat`. Môi trường đã kiểm thử dùng Python 3.12 và Node.js 24.
+
+Lần chạy đầu tạo môi trường Python riêng, cài thư viện, build giao diện và dựng image chấm bài. Lần sau script kiểm tra thay đổi để chỉ làm lại phần cần thiết. Khi đã cài đủ và còn image cục bộ, bạn có thể luyện offline. Dùng `setup.bat` nếu cần dựng lại toàn bộ.
+
+</details>
+
+<details>
+<summary><b>Nếu bạn dùng Git</b></summary>
 
 ```powershell
 git clone https://github.com/LongLeVuHuy/GRAP_EXERCISES-coding-.git GraphJudge
 cd GraphJudge
-.\setup.bat
-```
-
-Nếu tải bằng **Code → Download ZIP**, hãy giải nén rồi nhấp đúp **setup.bat** trong thư mục chứa README này.
-
-Script tạo môi trường Python riêng, cài dependencies theo phiên bản đã khóa, kiểm tra TypeScript, build giao diện, chép Monaco vào máy và dựng image `graphjudge:2`. Chờ thông báo **GraphJudge ready**.
-
-### 3. Mở ứng dụng
-
-```powershell
 .\start.bat
 ```
 
-Trình duyệt sẽ mở [http://127.0.0.1:8787](http://127.0.0.1:8787). Khi thấy **Docker sẵn sàng** ở góc trên bên phải, bạn có thể chạy code.
+Khi cập nhật, hãy sao lưu dữ liệu, chạy `stop.bat`, sau đó `git pull --ff-only` và mở lại `start.bat`. Nếu chuyển sang bản ZIP mới, dùng tính năng sao lưu và khôi phục JSON để mang theo tiến độ.
 
-| Lần sử dụng | Thao tác |
+</details>
+
+## Mô phỏng tương tác
+
+**Thử một câu hỏi nhỏ ở G01.** Từ đỉnh 1 đến đỉnh 3 có cạnh đi thẳng trọng số 8. Nếu đi qua đỉnh 2, hai cạnh có trọng số 2 và 3. Khi nào Dijkstra phát hiện đường đi ngắn hơn?
+
+1. Mở **G01 → Mô phỏng → Ví dụ 2**. Bấm **Tiếp** đến khi khoảng cách tới đỉnh 3 bằng 8.
+2. Bật **Tự dự đoán bước tiếp theo**. Khi có câu hỏi, chọn đỉnh bạn nghĩ sẽ đổi trạng thái rồi kiểm tra phản hồi.
+3. Bấm vào đỉnh 3 và theo dõi khoảng cách giảm từ 8 xuống 5. Kéo thanh bước để xem lại phép cập nhật. Bạn cũng có thể kéo đỉnh, phóng to và bấm vào cạnh để xem trọng số.
+4. Mở **Thay đổi dữ liệu mô phỏng**, đổi trọng số cạnh trực tiếp từ 8 thành 4 rồi chọn **Chạy lại mô phỏng**. Lần này đường nào ngắn hơn?
+
+<p align="center"><img src="docs/images/dijkstra.png" width="520" alt="Dijkstra đang xét cạnh 1 đến 3, bảng khoảng cách và thanh điều khiển từng bước"></p>
+
+| Muốn quan sát | Hãy thử |
 | --- | --- |
-| Mở lại | Mở Docker Desktop và nhấp đúp **start.bat** |
-| Dừng server | Đợi chấm xong và nhấp đúp **stop.bat** |
-| Cập nhật bản clone | Sao lưu, dừng server, chạy `git pull --ff-only`, sau đó chạy lại **setup.bat** và **start.bat** |
+| Đỉnh vừa được chốt và khoảng cách tạm thời | G01–G06, đặc biệt là ma trận ở G05 |
+| Cạnh được chọn, cạnh bị loại và mã thành phần | G07–G11 |
+| Đường tăng luồng và thay đổi sức chứa hai chiều | G12–G16 |
+| Các cạnh đã đi qua hoặc bước quay lui | EH01–EH05 |
+| Tính liên thông sau khi xóa cạnh | MST03 |
+| Phân hoạch hai phía của lát cắt | MF03 |
+
+Cả 27 bài đều có tab **Mô phỏng** trong chế độ luyện tập. Bạn có thể chọn ba ví dụ có sẵn hoặc dùng dữ liệu từ tab **Tự tạo**. Các bước minh họa thuật toán tham khảo. Chương trình bạn viết có thể đi theo thứ tự khác. Trong giờ thi, tính năng này được ẩn.
 
 ## Bài tập
 
@@ -80,13 +107,11 @@ Mới học Euler và Hamilton? Bắt đầu với **EH01** rồi chuyển sang 
 | Ctrl + S | Lưu ngay bản nháp của bài hiện tại |
 | Ctrl + H | Tìm và thay thế trong editor |
 
-### Gợi ý và mô phỏng
+### Gợi ý và lời giải
 
-Trong **Gợi ý**, mở từng cấp từ ý tưởng đến mã giả. Muốn tự kiểm tra cách suy luận, chọn **Xem lời giải** và xác nhận. Với 11 bài EH, MST và MF, chọn ví dụ, thay đổi tốc độ, bấm **Tiếp**, **Trước**, **Tự chạy**, **Tạm dừng** hoặc **Đặt lại**.
+Trong **Gợi ý**, mở từng cấp từ ý tưởng đến mã giả. Khi muốn đối chiếu, chọn **Xem lời giải** và xác nhận. Bên dưới lời giải có phân tích độ phức tạp và mô phỏng từng bước. Dùng **Tự chạy** để phát liên tục, thay đổi tốc độ hoặc tạm dừng khi cần xem kỹ.
 
-Các bước mô phỏng thuộc thuật toán tham khảo. Bài làm của bạn có thể thực hiện theo thứ tự khác.
-
-![Mô phỏng MF03 với đường tăng luồng, sức chứa dư và điều khiển từng bước](docs/images/dry-run.png)
+<p align="center"><img src="docs/images/dry-run.png" width="520" alt="Mô phỏng MF03 với đường tăng luồng, sức chứa dư và điều khiển từng bước"></p>
 
 ### Test riêng và cách tính điểm
 
@@ -115,7 +140,7 @@ Dữ liệu nằm trong `graphjudge.db` tại thư mục gốc. Muốn chép c�
 | Hiện tượng | Cách xử lý |
 | --- | --- |
 | Windows không nhận lệnh py | Cài Python 3.12 với Python Launcher, mở lại PowerShell và thử `py -3.12 --version` |
-| Trang báo Docker chưa sẵn sàng hoặc JE | Mở Docker Desktop, chạy `docker info` và `docker image inspect graphjudge:2`. Nếu thiếu image, chạy `docker build -t graphjudge:2 runner` rồi tải lại |
+| Trang báo Docker chưa sẵn sàng hoặc JE | Mở Docker Desktop, chạy `docker info` và `docker image inspect graphjudge:2`. Nếu thiếu image, mở lại `start.bat` để tự dựng |
 | Trình duyệt không mở | Kiểm tra [health](http://127.0.0.1:8787/api/health), cổng 8787 và server.log. Dùng stop.bat rồi start.bat |
 | Editor trống | Chạy `npm.cmd run build`, mở trang qua server và bấm Ctrl + F5 |
 | Lỗi PE, IT hoặc IM | Kiểm tra lần lượt prototype, kiểu trả về và thay đổi dữ liệu đầu vào |
@@ -132,7 +157,7 @@ GraphJudge/
 │   ├── eh/        Euler và Hamilton
 │   └── advanced/  MST và Maximum Flow & Minimum Cut
 ├── runner/        Dockerfile, tiến trình Linux và mã hóa kiểu Python
-├── scripts/       Công cụ đóng gói tài nguyên offline
+├── scripts/       Khởi động, chuẩn bị thư viện và đóng gói tài nguyên offline
 ├── tests/         Pytest và Playwright
 ├── docs/          Hướng dẫn phát triển, báo cáo kiểm thử và ảnh minh họa
 └── setup.bat · start.bat · stop.bat

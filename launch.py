@@ -55,6 +55,10 @@ if __name__ == "__main__":
             except Exception:
                 return False
 
+        if "--prepare" in sys.argv:
+            from scripts.prepare import run
+
+            run()
         if not ready():
             with open("server.log", "a") as log:
                 proc = subprocess.Popen(

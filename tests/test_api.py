@@ -28,6 +28,12 @@ def wait_for(f):
 
 def test_exam_clock(client):
     e = client.post("/api/exams", json=dict(ids=["G08"], count=1, minutes=30)).json()
+    assert (
+        client.post(
+            "/api/problems/G08/trace", json={"code": "", "input": ""}
+        ).status_code
+        == 403
+    )
     assert client.post("/api/problems/G08/solution").status_code == 403
     assert client.post("/api/problems/G08/submit", json={"code": ""}).status_code == 403
     assert "hints" not in client.get("/api/problems/G08").json()

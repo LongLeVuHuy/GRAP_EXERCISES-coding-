@@ -1,6 +1,7 @@
 """Snapshots for the reference walkthrough. No learner code or execution state."""
 
 from . import reference as ref
+from .classic_trace import classic
 
 
 def pairs(nodes):
@@ -8,12 +9,30 @@ def pairs(nodes):
 
 
 def trace(pid, args):
-    g = args["residual"] if pid == "MF01" else args["graph"]
+    g = (
+        {u: {} for u in args["component"]}
+        if pid == "G10"
+        else args.get("residual", args.get("graph"))
+    )
     frames = []
 
-    def frame(text, seen=(), chosen=(), *, graph=g, cut=None, removed=None):
+    def frame(
+        text,
+        seen=(),
+        chosen=(),
+        *,
+        graph=g,
+        cut=None,
+        removed=None,
+        active=None,
+        values=None,
+        caption="",
+        matrix=None,
+    ):
         # Snapshot mutable structures immediately. Vertex labels stay strings in the UI.
-        directed = pid.startswith("MF")
+        directed = pid.startswith("MF") or (
+            pid.startswith("G") and not "G07" <= pid <= "G11"
+        )
         selected = set(chosen)
         edges = []
         for u, row in graph.items():
@@ -22,10 +41,12 @@ def trace(pid, args):
                     continue
                 w = None if isinstance(row, list) else row[v]
                 state = "normal"
-                if w == 0:
+                if w == 0 and (pid.startswith("MF") or "G12" <= pid <= "G16"):
                     state = "zero"
                 if (u, v) in selected or (not directed and (v, u) in selected):
                     state = "chosen"
+                if active == (u, v) or (not directed and active == (v, u)):
+                    state = "active"
                 if removed == {u, v}:
                     state = "removed"
                 edges.append([str(u), str(v), "" if w is None else str(w), state])
@@ -40,11 +61,28 @@ def trace(pid, args):
             ]
             for u in graph
         ]
-        frames.append(dict(text=text, nodes=nodes, edges=edges, directed=directed))
+        state = dict(text=text, nodes=nodes, edges=edges, directed=directed)
+        if values is not None:
+            state["caption"] = caption
+            state["values"] = {
+                str(k): "∞" if v == float("inf") else str(v) for k, v in values.items()
+            }
+        if matrix is not None:
+            state["matrix"] = [
+                ["∞" if n == float("inf") else str(n) for n in row] for row in matrix
+            ]
+        frames.append(state)
 
-    if pid.startswith("EH"):
+    if pid.startswith("G"):
+        result = classic(pid, g, args, frame)
+        frames[-1]["result"] = repr(result)
+    elif pid.startswith("EH"):
+        if pid <= "EH03":
+            frame("Bắt đầu kiểm tra từng điều kiện của dãy đỉnh đã cho.")
         _paths(pid, g, args, frame)
     elif pid.startswith("MST"):
+        if pid != "MST03":
+            frame(f"Với {len(g)} đỉnh, một cây khung cần {len(g)-1} cạnh.")
         _trees(pid, g, args, frame)
     elif pid.startswith("MF"):
         _flows(pid, g, args, frame)

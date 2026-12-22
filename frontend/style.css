@@ -569,3 +569,53 @@ aside {
     grid-column: span 6;
   }
 }
+.walk h3 {
+  margin: 0 0 4px;
+}
+.walk-note,
+.walk-edit summary {
+  font-size: 13px;
+  color: var(--sub);
+}
+.walk-note {
+  margin-bottom: 10px;
+}
+.walk-edit {
+  margin-bottom: 10px;
+  padding: 7px 0;
+}
+.walk-edit summary {
+  color: var(--blue);
+}
+.walk .canvas {
+  height: clamp(210px, 31vh, 370px);
+  border-radius: 9px 9px 0 0;
+}
+.work .walk input[type="range"] {
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 0;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+.walk-info,
+.walk-data {
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  margin: 9px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.walk-data .row {
+  gap: 6px;
+  margin-top: 6px;
+}
+.walk p {
+  margin: 6px 0 10px;
+}
+.work article > .tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 3px 0;
+}

@@ -304,11 +304,16 @@ export default function Workspace({
                   "Đề bài",
                   "Ví dụ",
                   "Ràng buộc",
-                  ...(exam ? [] : ["Đồ thị", "Gợi ý", "Lịch sử", "Tự tạo"]),
+                  ...(exam
+                    ? []
+                    : ["Mô phỏng", "Đồ thị", "Gợi ý", "Lịch sử", "Tự tạo"]),
                 ].map((v) => (
                   <button
                     key={v}
-                    onClick={() => T(v)}
+                    onClick={(event) => {
+                      T(v);
+                      event.currentTarget.parentElement!.nextElementSibling!.scrollTop = 0;
+                    }}
                     className={tab === v ? "selected" : ""}
                   >
                     {v}
@@ -370,6 +375,7 @@ export default function Workspace({
                       {e.explanation}
                     </div>
                   ))}
+                {tab === "Mô phỏng" && <DryRun p={p} custom={text} />}
                 {tab === "Đồ thị" && (
                   <>
                     <Select
@@ -405,7 +411,7 @@ export default function Workspace({
                         <pre>{solution}</pre>
                         <h3>Độ phức tạp</h3>
                         <p>{p.complexity}</p>
-                        {!id.startsWith("G") && <DryRun p={p} />}
+                        <DryRun p={p} custom={text} />
                       </>
                     )}
                   </>
@@ -538,7 +544,7 @@ export default function Workspace({
             theme={theme}
             language="python"
             height="85%"
-            options={{ readOnly: true }}
+            options={{ readOnly: true, renderGutterMenu: false }}
           />
         </div>
       )}

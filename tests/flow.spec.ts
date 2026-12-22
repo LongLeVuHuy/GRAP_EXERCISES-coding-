@@ -20,6 +20,9 @@ test("Docker, Monaco, persistence, graphs, custom, stress and exam", async ({
       page.getByText("Đã lưu", { exact: false }).first(),
     ).toBeVisible();
   };
+  const prior = (
+    await (await request.get("/api/dashboard")).json()
+  ).history.filter((s) => s.pid === "G01").length;
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("tbody tr")).toHaveCount(27);
@@ -51,7 +54,9 @@ test("Docker, Monaco, persistence, graphs, custom, stress and exam", async ({
         "distances",
       );
       await btn("Lịch sử");
-      await expect(page.locator("article:first-child details")).toHaveCount(2);
+      await expect(page.locator("article:first-child details")).toHaveCount(
+        prior + 2,
+      );
       await btn("Custom Test");
       await btn("Run Custom Test");
       await expect(page.locator(".result h1")).toHaveText("AC");
@@ -82,7 +87,7 @@ test("Docker, Monaco, persistence, graphs, custom, stress and exam", async ({
   await expect(page.locator(".result summary")).toHaveCount(3);
   page.once("dialog", (d) => d.accept());
   await btn("Nộp bài thi");
-  await expect(page.getByText(/0.00\/10/)).toBeVisible();
+  await expect(page.getByText(/0.00\/10/).first()).toBeVisible();
 });
 
 test("Visual editor, dashboard, saved history and settings", async ({

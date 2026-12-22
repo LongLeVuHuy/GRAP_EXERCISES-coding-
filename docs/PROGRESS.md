@@ -14,3 +14,7 @@
 | 10. Bàn giao | Tổ chức lại thư mục, README có ảnh, tài liệu kỹ thuật và báo cáo kiểm thử. |
 
 Xem [kết quả và hạn chế](TEST_REPORT.md).
+
+## Mô phỏng và khởi động nhanh
+
+Cả 27 bài có mô phỏng tương tác trực tiếp, dữ liệu tùy chỉnh và thanh điều khiển. Đã đối chiếu 800 ca cũ, chạy kiểm thử Python và trình duyệt, thử mở bản sao sạch với start.bat và xác nhận lần mở sau bỏ qua cài đặt. Hướng dẫn cài đặt, ảnh và báo cáo đã cập nhật.

@@ -1,12 +1,12 @@
 @echo off
 setlocal
-set PYTHONUTF8=1
 cd /d "%~dp0"
-if not exist dist\vs\loader.js goto setup
-if not exist .venv\Scripts\python.exe goto setup
-.venv\Scripts\python.exe launch.py
-if errorlevel 1 pause
-exit /b
-:setup
-echo Please run setup.bat first.
+set PYTHONUTF8=1
+call scripts\python.bat
+if errorlevel 1 goto failed
+.venv\Scripts\python.exe launch.py --prepare
+if not errorlevel 1 exit /b 0
+:failed
+echo GraphJudge could not start. See README.md for help.
 pause
+exit /b 1

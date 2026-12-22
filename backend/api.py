@@ -228,7 +228,7 @@ class Attempt(Code):
 def trace_steps(p: str, b: Attempt):
     from problems.trace import trace
 
-    if p not in bank.providers:
+    if p not in bank.problems:
         raise HTTPException(404)
     return trace(p, judge.parse(p, b.input))
 
