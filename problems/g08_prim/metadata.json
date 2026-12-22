@@ -1,0 +1,20 @@
+{
+  "id": "G08",
+  "title": "Prim Algorithm",
+  "group": "Prim",
+  "difficulty": "Khó",
+  "function": "prim",
+  "description": "Hãy xây dựng cây khung nhỏ nhất bằng thuật toán Prim, bắt đầu từ start. Mỗi bước, chọn cạnh (u, v, w) từ đỉnh đã thăm tới đỉnh chưa thăm sao cho bộ (w, u, v) nhỏ nhất theo thứ tự từ điển. Trả về tuple (total_weight, edges), trong đó edges là danh sách các tuple cạnh theo thứ tự chọn. Với một đỉnh, trả về (0, []). Nếu đồ thị không liên thông, trả về (float(\"inf\"), []).",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị vô hướng với trọng số nguyên, có thể âm hoặc bằng 0. Hai chiều của một cạnh có cùng trọng số.",
+  "hints": [
+    "Mở rộng cây từ một đỉnh mỗi bước.",
+    "Giữ tập đã thăm và danh sách cạnh theo thứ tự.",
+    "Bắt đầu với start; lặp tìm cạnh như G07; nếu thiếu báo rời rạc, nếu có thêm v và cộng w."
+  ],
+  "notes": [
+    "Cạnh AB phủ cả hai đỉnh.",
+    "Sau 1–2 chọn 2–3 nhẹ hơn 1–3.",
+    "Chọn AB, AC rồi BD do B đứng trước C."
+  ],
+  "complexity": "Thời gian O(V(V + E)). V là số đỉnh, E là số cạnh."
+}

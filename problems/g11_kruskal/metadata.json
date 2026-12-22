@@ -1,0 +1,20 @@
+{
+  "id": "G11",
+  "title": "Kruskal Algorithm",
+  "group": "Kruskal",
+  "difficulty": "Khó",
+  "function": "kruskal",
+  "description": "Hãy tìm cây khung nhỏ nhất bằng thuật toán Kruskal. Viết mỗi cạnh dưới dạng (u, v, w) với u < v. Xét mỗi cạnh một lần theo thứ tự tăng dần của (w, u, v). Chỉ chọn cạnh nếu việc thêm cạnh đó không tạo chu trình. Trả về tuple (total_weight, edges), với edges là danh sách các tuple cạnh theo thứ tự chọn. Với một đỉnh, trả về (0, []). Nếu đồ thị không liên thông, trả về (float(\"inf\"), []).",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị vô hướng với trọng số nguyên, có thể âm hoặc bằng 0. Hai chiều của một cạnh có cùng trọng số.",
+  "hints": [
+    "Mỗi cạnh được thêm phải giảm số thành phần.",
+    "Dùng G09 để sắp cạnh và G10 để gộp.",
+    "Khởi tạo mỗi đỉnh một mã; quét cạnh đã sắp và ghi cạnh gộp được; cần đúng n−1 cạnh."
+  ],
+  "notes": [
+    "Chỉ cần AB.",
+    "Bỏ cạnh trọng số 8 vì tạo chu trình.",
+    "Sau AB, AC, BD đã đủ ba cạnh."
+  ],
+  "complexity": "Thời gian O(E log(E + 1) + V²). V là số đỉnh, E là số cạnh."
+}

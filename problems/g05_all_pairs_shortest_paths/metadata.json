@@ -1,0 +1,20 @@
+{
+  "id": "G05",
+  "title": "All Pairs Shortest Paths",
+  "group": "Dijkstra",
+  "difficulty": "Trung bình",
+  "function": "all_pairs_shortest_paths",
+  "description": "Khoảng cách ngắn nhất giữa từng cặp đỉnh là bao nhiêu? Hãy trả về một danh sách gồm các hàng của ma trận khoảng cách. Sắp cả hàng và cột theo nhãn đỉnh tăng dần. Mỗi ô ghi khoảng cách từ đỉnh của hàng đến đỉnh của cột. Ghi 0 trên đường chéo chính và float(\"inf\") nếu không có đường đi.",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm.",
+  "hints": [
+    "Mỗi hàng là kết quả của một nguồn.",
+    "Dùng cùng một danh sách đã sắp xếp cho hai chiều.",
+    "Với từng u tăng dần, chạy Dijkstra(u), thêm hàng dist[v] theo v tăng dần."
+  ],
+  "notes": [
+    "B không thể quay về A.",
+    "Ô hàng 1 cột 3 là 5 qua 2.",
+    "Hàng D chỉ có phần tử cuối hữu hạn."
+  ],
+  "complexity": "Thời gian O(V³ + VE). V là số đỉnh, E là số cạnh."
+}

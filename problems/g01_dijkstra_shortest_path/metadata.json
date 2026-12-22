@@ -1,0 +1,20 @@
+{
+  "id": "G01",
+  "title": "Dijkstra Shortest Path",
+  "group": "Dijkstra",
+  "difficulty": "Trung bình",
+  "function": "dijkstra_shortest_path",
+  "description": "Từ start đến end, đường đi nào có tổng trọng số nhỏ nhất? Hãy trả về tuple (cost, path), trong đó cost là tổng trọng số và path là danh sách các đỉnh theo thứ tự đi qua. Nếu có nhiều đường tối ưu, bạn có thể chọn bất kỳ đường nào. Nếu không thể đến end, trả về (float(\"inf\"), []). Nếu start trùng end, trả về (0, [start]).",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm. start và end đều là đỉnh của graph.",
+  "hints": [
+    "Ghi lại đỉnh trước mỗi khi cải thiện khoảng cách.",
+    "Dùng dict dist, parent và tập đỉnh chưa chốt. Chỉ đổi parent khi chi phí nhỏ hơn.",
+    "dist[start] ← 0; lặp chọn u chưa chốt gần nhất, nới lỏng các cạnh đi ra; nếu tới được, lần parent từ end rồi đảo."
+  ],
+  "notes": [
+    "Cạnh duy nhất có chi phí 5.",
+    "Qua 2 chỉ tốn 2 + 3 = 5, rẻ hơn 8.",
+    "Qua B hay C đều tốn 3."
+  ],
+  "complexity": "Thời gian O(V² + E). V là số đỉnh, E là số cạnh."
+}

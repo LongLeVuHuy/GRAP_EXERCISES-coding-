@@ -1,0 +1,20 @@
+{
+  "id": "G14",
+  "title": "Find Bottleneck",
+  "group": "Maximum Flow",
+  "difficulty": "Dễ",
+  "function": "find_bottleneck",
+  "description": "Bạn có thể tăng thêm tối đa bao nhiêu đơn vị luồng dọc theo path? Hãy trả về sức chứa dư nhỏ nhất trong các cạnh nối hai đỉnh liên tiếp của path. Chỉ xét đúng chiều đi trên đường đã cho.",
+  "constraints": "Đồ thị có từ 2 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Mạng có hướng với sức chứa nguyên không âm. path là danh sách các đỉnh không lặp lại, gồm ít nhất hai đỉnh. Mỗi cạnh trên đường đều có sức chứa dư dương.",
+  "hints": [
+    "Nút thắt giới hạn lượng luồng tăng được.",
+    "Ghép các cặp phần tử kề nhau.",
+    "Lấy min residual[u][v] trên mọi cặp liên tiếp u,v."
+  ],
+  "notes": [
+    "Đường một cạnh có nút thắt 5.",
+    "Giữa 2 và 3 chọn 2.",
+    "Cạnh AB giới hạn luồng ở 1."
+  ],
+  "complexity": "Thời gian O(|path|). |path| là số đỉnh trong path."
+}

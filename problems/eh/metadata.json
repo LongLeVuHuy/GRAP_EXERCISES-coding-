@@ -1,0 +1,92 @@
+{
+  "EH01": {
+    "title": "Kiểm tra chu trình Euler",
+    "function": "is_euler_circuit",
+    "difficulty": "Trung bình",
+    "description": "Dãy path có phải là chu trình Euler của graph không? Hãy trả về True nếu dãy không rỗng, chỉ chứa các đỉnh thuộc đồ thị, bắt đầu và kết thúc tại cùng một đỉnh và đi qua mỗi cạnh đúng một lần. Các đỉnh có thể lặp lại. Hai hướng đi trên cùng một cạnh chỉ được tính là một cạnh. Nếu đồ thị không có cạnh, dãy gồm đúng một đỉnh hợp lệ cũng được chấp nhận. Trong mọi trường hợp khác, trả về False.",
+    "constraints": "1–10 đỉnh.",
+    "complexity": "Với n đỉnh, m cạnh và k phần tử trong path, thời gian O(n + m + k), bộ nhớ phụ O(m).",
+    "hints": [
+      "Một đỉnh có thể xuất hiện nhiều lần, nhưng một cạnh chỉ được dùng một lần.",
+      "Dùng tập các cạnh chưa đi qua. Biểu diễn cạnh bằng cặp đầu mút đã sắp thứ tự hoặc frozenset.",
+      "Bác bỏ dãy rỗng hoặc không khép kín. Kiểm tra đỉnh đầu. Với từng bước, tìm và xóa cạnh khỏi tập. Nếu không tìm thấy, trả sai. Cuối cùng, kiểm tra tập đã rỗng chưa."
+    ],
+    "notes": [
+      "C xuất hiện hai lần để nối hai tam giác. Sáu bước đi dùng đủ sáu cạnh và trở lại A.",
+      "Hai bước 0 → 1 và 1 → 0 cùng dùng một cạnh vô hướng.",
+      "Không có cạnh nào cần đi qua. Đỉnh 0 tạo thành chu trình tầm thường."
+    ]
+  },
+  "EH02": {
+    "title": "Kiểm tra đường đi Hamilton",
+    "function": "is_hamiltonian_path",
+    "difficulty": "Dễ",
+    "description": "Dãy path có phải là đường đi Hamilton của graph không? Trả về True nếu path có đúng n phần tử, mỗi đỉnh của graph xuất hiện đúng một lần và mỗi cặp liên tiếp đều có cạnh nối. Không cần quay về đỉnh đầu. Nếu chỉ có một đỉnh, dãy gồm chính đỉnh đó là hợp lệ. Nếu không thỏa mãn, trả về False.",
+    "constraints": "1–10 đỉnh, n = len(graph).",
+    "complexity": "Thời gian O(n + m), bộ nhớ phụ O(n), với m là số cạnh. Mỗi danh sách kề được quét nhiều nhất một lần.",
+    "hints": [
+      "Đường đi Hamilton phải đi qua đủ đỉnh. Không cần sử dụng hết các cạnh.",
+      "So sánh độ dài và tập nhãn trước khi tra cứu các cạnh nối.",
+      "Nếu độ dài khác n hoặc tập đỉnh khác tập khóa thì trả sai. Kiểm tra từng bước từ phần tử đầu đến phần tử cuối."
+    ],
+    "notes": [
+      "A → B → C → D đi qua mỗi đỉnh một lần. Không cần bước D → A.",
+      "Dãy có đủ bốn nhãn, nhưng không có cạnh 2 → 3.",
+      "Hai cạnh 0–1 và 1–2 nối đủ ba đỉnh."
+    ]
+  },
+  "EH03": {
+    "title": "Kiểm tra chu trình Hamilton",
+    "function": "is_hamiltonian_cycle",
+    "difficulty": "Trung bình",
+    "description": "Hãy xác định path có phải là chu trình Hamilton hay không. Trả về True khi graph có ít nhất ba đỉnh, path dài n + 1, hai đầu trùng nhau, path[:-1] chứa mỗi đỉnh đúng một lần và mọi cặp đỉnh liên tiếp đều có cạnh nối. Hãy tính cả bước cuối quay lại đỉnh xuất phát. Nếu thiếu bất kỳ điều kiện nào, trả về False.",
+    "constraints": "1–10 đỉnh, n = len(graph).",
+    "complexity": "Thời gian O(n + m), bộ nhớ phụ O(n), với m là số cạnh.",
+    "hints": [
+      "Trong một chu trình Hamilton, chỉ đỉnh đầu được lặp lại ở cuối.",
+      "Kiểm tra điều kiện khép kín trước khi so sánh tập nhãn của phần path[:-1].",
+      "Bác bỏ n < 3, sai độ dài hoặc hai đầu khác nhau. Đối chiếu tập đỉnh trước bước cuối. Duyệt đủ n cạnh của dãy."
+    ],
+    "notes": [
+      "Bốn cạnh của hình vuông nối A, B, C, D rồi trở về A.",
+      "Đường đi 0 → 1 → 2 → 3 hợp lệ nhưng thiếu cạnh 3 → 0.",
+      "Tam giác có ba đỉnh phân biệt và cạnh 2 → 0 khép kín chu trình."
+    ]
+  },
+  "EH04": {
+    "title": "Tìm đường đi Euler từ đỉnh cho trước",
+    "function": "find_euler_path",
+    "difficulty": "Khó",
+    "description": "Từ start, bạn có thể đi qua mỗi cạnh vô hướng của graph đúng một lần không? Hãy trả về một list gồm m + 1 đỉnh theo thứ tự đi, với m là số cạnh. Có thể kết thúc ở start hoặc một đỉnh khác. Nếu không có cạnh, trả về [start]. Nếu không tồn tại đường đi thỏa mãn, trả về []. Mọi đáp án hợp lệ đều được chấp nhận.",
+    "constraints": "1–8 đỉnh, tối đa 12 cạnh.",
+    "complexity": "Hierholzer dùng O(n + m) thời gian và bộ nhớ phụ với n đỉnh và m cạnh.",
+    "hints": [
+      "Nếu có đúng hai đỉnh bậc lẻ, chúng phải là hai đầu đường đi. Các đỉnh có cạnh phải thuộc cùng một thành phần.",
+      "Dùng ngăn xếp để nối các đoạn đường. Sao chép danh sách kề và đánh dấu cạnh vô hướng đã dùng.",
+      "Đẩy start vào ngăn xếp. Nếu còn cạnh mới ở đỉnh trên cùng, đánh dấu cạnh và đẩy đỉnh kề. Nếu hết cạnh, lấy đỉnh ra đưa vào kết quả. Kiểm tra đủ m cạnh rồi đảo kết quả."
+    ],
+    "notes": [
+      "Một cách đi là C → A → B → C → D. Đoạn qua tam giác nối với cạnh C–D tại C.",
+      "Hai đỉnh bậc lẻ là 0 và 2. Xuất phát từ 1 sẽ không thể dùng hết các cạnh đúng một lần.",
+      "Không có cạnh. Chỉ cần ghi lại đỉnh xuất phát 2."
+    ]
+  },
+  "EH05": {
+    "title": "Tìm chu trình Hamilton từ đỉnh cho trước",
+    "function": "find_hamiltonian_cycle",
+    "difficulty": "Khó",
+    "description": "Hãy tìm một chu trình Hamilton bắt đầu tại start. Trả về một list gồm n + 1 phần tử, bắt đầu và kết thúc tại start. Mỗi đỉnh phải xuất hiện đúng một lần trước khi quay về điểm đầu và mọi bước đều phải đi theo cạnh của graph. Nếu graph có ít hơn ba đỉnh hoặc không có chu trình như vậy, trả về []. Mọi chu trình hợp lệ đều được chấp nhận.",
+    "constraints": "1–7 đỉnh, n = len(graph).",
+    "complexity": "Quay lui có thời gian O(n!) trong trường hợp xấu nhất, bộ nhớ phụ O(n) cho đường đi, tập đã thăm và ngăn xếp đệ quy.",
+    "hints": [
+      "Một đường đi qua đủ đỉnh vẫn có thể thiếu cạnh quay về start.",
+      "Lưu đường đi hiện tại và tập đỉnh đã thăm. Thử từng đỉnh kề chưa thăm, rồi hoàn tác nếu nhánh đó thất bại.",
+      "Nếu đã chọn n đỉnh, kiểm tra cạnh cuối về start. Nếu chưa, chọn một đỉnh kề mới, đệ quy rồi bỏ lựa chọn nếu thất bại. Khi tìm được chu trình, nối thêm start."
+    ],
+    "notes": [
+      "Bốn đỉnh tạo hình vuông. Có thể đi theo cả hai chiều từ A.",
+      "Mỗi lá của hình sao có bậc một nên không thể nằm trong chu trình.",
+      "Đi 0 → 1 → 2 rồi trở lại 0 sẽ tạo thành một chu trình Hamilton."
+    ]
+  }
+}

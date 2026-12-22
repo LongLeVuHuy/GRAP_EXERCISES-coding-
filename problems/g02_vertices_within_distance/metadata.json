@@ -1,0 +1,20 @@
+{
+  "id": "G02",
+  "title": "Vertices Within Distance",
+  "group": "Dijkstra",
+  "difficulty": "Dễ",
+  "function": "vertices_within_distance",
+  "description": "Xuất phát từ start, bạn có thể đến những đỉnh nào với tổng chi phí không vượt quá limit? Hãy trả về danh sách các đỉnh thỏa mãn, sắp theo nhãn tăng dần và không bao gồm start. Nếu không có đỉnh nào, trả về [].",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm. limit là số nguyên không âm.",
+  "hints": [
+    "Đừng chỉ kiểm tra các cạnh trực tiếp.",
+    "Tính dist rồi lọc khóa, bỏ start.",
+    "Chạy Dijkstra(start); lấy v ≠ start với dist[v] ≤ limit; sắp xếp."
+  ],
+  "notes": [
+    "B cách 5 nên vượt ngưỡng 4.",
+    "Đỉnh 3 vừa đúng ngưỡng 5 qua 2.",
+    "B và C cách 1, D cách 3."
+  ],
+  "complexity": "Thời gian O(V² + E). V là số đỉnh, E là số cạnh."
+}

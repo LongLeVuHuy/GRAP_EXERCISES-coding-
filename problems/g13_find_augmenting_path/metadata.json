@@ -1,0 +1,20 @@
+{
+  "id": "G13",
+  "title": "Find Augmenting Path",
+  "group": "Maximum Flow",
+  "difficulty": "Trung bình",
+  "function": "find_augmenting_path",
+  "description": "Trong đồ thị dư residual, đường tăng luồng nào từ source đến sink có ít cạnh nhất? Hãy dùng BFS, chỉ đi theo cạnh có sức chứa dư dương và duyệt các đỉnh kề theo nhãn tăng dần. Trả về danh sách các đỉnh trên đường tìm được, bao gồm cả source và sink. Nếu không có đường tăng luồng, trả về [].",
+  "constraints": "Đồ thị có từ 2 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Mạng có hướng với sức chứa nguyên không âm. source và sink là hai đỉnh khác nhau.",
+  "hints": [
+    "Ưu tiên số cạnh, không ưu tiên tổng capacity.",
+    "Dùng hàng đợi FIFO, đánh dấu khi đưa vào hàng.",
+    "Bắt đầu ở source; lấy đầu hàng, thêm láng giềng dương chưa thăm theo nhãn; truy vết khi gặp sink."
+  ],
+  "notes": [
+    "Cạnh trực tiếp là đường duy nhất.",
+    "Chọn 1→3 vì ít cạnh hơn.",
+    "B được xếp hàng trước C."
+  ],
+  "complexity": "Thời gian O(V² + E log V). V là số đỉnh, E là số cạnh. Bản tham khảo lưu cả đường trong hàng đợi và sắp xếp danh sách kề khi duyệt."
+}

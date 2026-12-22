@@ -1,0 +1,20 @@
+{
+  "id": "G09",
+  "title": "Get Sorted Edges",
+  "group": "Kruskal",
+  "difficulty": "Dễ",
+  "function": "get_sorted_edges",
+  "description": "Trước khi chạy Kruskal, bạn cần sắp xếp các cạnh của đồ thị. Hãy trả về một danh sách các tuple (u, v, weight). Mỗi cạnh vô hướng chỉ xuất hiện một lần và phải được viết với u < v. Sắp xếp tăng dần theo trọng số, sau đó theo u rồi theo v.",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị vô hướng với trọng số nguyên, có thể âm hoặc bằng 0. Hai chiều của một cạnh có cùng trọng số.",
+  "hints": [
+    "Hai chiều là cùng một cạnh.",
+    "Chỉ lấy bản có nhãn đầu nhỏ hơn.",
+    "Duyệt từng hàng u, lấy cạnh với v > u; sắp theo (w,u,v)."
+  ],
+  "notes": [
+    "B–A bị loại vì đã có A–B.",
+    "Thứ tự trọng số là 2, 3, 8.",
+    "AB đứng trước AC nhờ nhãn B."
+  ],
+  "complexity": "Thời gian O(E log(E + 1) + V). V là số đỉnh, E là số cạnh."
+}

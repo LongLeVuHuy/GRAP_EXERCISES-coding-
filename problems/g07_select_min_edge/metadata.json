@@ -1,0 +1,20 @@
+{
+  "id": "G07",
+  "title": "Select Minimum Crossing Edge",
+  "group": "Prim",
+  "difficulty": "Dễ",
+  "function": "select_min_edge",
+  "description": "Cạnh nhẹ nhất nối tập visited với phần còn lại của đồ thị là cạnh nào? Hãy trả về tuple (u, v, weight), với u thuộc visited và v nằm ngoài visited. Chọn cạnh có bộ (weight, u, v) nhỏ nhất theo thứ tự từ điển. Nếu không có cạnh phù hợp, trả về None.",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị vô hướng với trọng số nguyên, có thể âm hoặc bằng 0. Hai chiều của một cạnh có cùng trọng số. visited là một set con bất kỳ của tập đỉnh.",
+  "hints": [
+    "Chỉ xét cạnh cắt qua biên tập.",
+    "Lọc khi duyệt hàng của từng u trong visited.",
+    "Chọn min (w,u,v) với v chưa thăm; nếu có đổi thành (u,v,w)."
+  ],
+  "notes": [
+    "Chỉ có A nối B.",
+    "Từ 1 chọn cạnh nhẹ hơn tới 2.",
+    "B đứng trước C khi bằng trọng số."
+  ],
+  "complexity": "Thời gian O(V + E). V là số đỉnh, E là số cạnh."
+}

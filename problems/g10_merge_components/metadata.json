@@ -1,0 +1,20 @@
+{
+  "id": "G10",
+  "title": "Merge Components",
+  "group": "Kruskal",
+  "difficulty": "Dễ",
+  "function": "merge_components",
+  "description": "Mỗi đỉnh được gán một mã thành phần liên thông trong dictionary component. Hãy gộp thành phần chứa v vào thành phần chứa u. Nếu hai đỉnh đã cùng thành phần, giữ nguyên component và trả về False. Nếu khác, hãy thay mã cũ của v bằng mã của u cho tất cả các đỉnh mang mã cũ đó. Cập nhật trực tiếp component rồi trả về True.",
+  "constraints": "Có từ 1 đến 10 đỉnh. Nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mã thành phần là số nguyên hoặc chuỗi. Cả u và v đều là khóa của component.",
+  "hints": [
+    "Gộp toàn bộ thành phần thay vì riêng đỉnh v.",
+    "Lưu mã cũ trước khi sửa.",
+    "Nếu hai mã trùng trả False; quét và thay mã cũ của v bằng mã u; trả True."
+  ],
+  "notes": [
+    "B chuyển từ mã 8 về 3.",
+    "Hai đầu cùng mã 4 nên không đổi.",
+    "C và D đều phải chuyển về 2."
+  ],
+  "complexity": "Thời gian O(V). V là số đỉnh."
+}

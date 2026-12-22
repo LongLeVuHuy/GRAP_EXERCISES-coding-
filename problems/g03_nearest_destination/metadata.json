@@ -1,0 +1,20 @@
+{
+  "id": "G03",
+  "title": "Nearest Destination",
+  "group": "Dijkstra",
+  "difficulty": "Trung bình",
+  "function": "nearest_destination",
+  "description": "Trong danh sách destinations, đỉnh nào có khoảng cách ngắn nhất từ start? Nếu nhiều đỉnh cùng gần nhất, hãy chọn đỉnh có nhãn nhỏ nhất. Trả về tuple (vertex, distance). Nếu danh sách rỗng hoặc không thể đến bất kỳ đích nào, trả về (None, float(\"inf\")).",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm. destinations là danh sách các đỉnh, có thể rỗng.",
+  "hints": [
+    "Loại đích không tới được trước khi lấy min.",
+    "Dùng cặp (khoảng cách, nhãn) làm khóa.",
+    "Tính dist; lọc đích hữu hạn; chọn min theo khóa; đảo thứ tự khi trả."
+  ],
+  "notes": [
+    "B là đích duy nhất.",
+    "Đỉnh 2 gần hơn 3 vì 2 < 5.",
+    "B và C cùng cách 1 nên chọn B."
+  ],
+  "complexity": "Thời gian O(V² + E + |destinations|). V là số đỉnh, E là số cạnh."
+}

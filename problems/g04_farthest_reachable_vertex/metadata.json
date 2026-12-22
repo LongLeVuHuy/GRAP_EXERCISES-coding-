@@ -1,0 +1,20 @@
+{
+  "id": "G04",
+  "title": "Farthest Reachable Vertex",
+  "group": "Dijkstra",
+  "difficulty": "Trung bình",
+  "function": "farthest_reachable_vertex",
+  "description": "Trong các đỉnh có thể đến từ start, đỉnh nào ở xa nhất nếu bạn luôn đi theo đường ngắn nhất? Bỏ qua start. Nếu nhiều đỉnh cùng xa nhất, chọn nhãn nhỏ nhất. Trả về tuple (vertex, distance) hoặc (None, float(\"inf\")) nếu không có đỉnh phù hợp.",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm.",
+  "hints": [
+    "Lớn nhất trong các khoảng cách hữu hạn.",
+    "Loại nguồn và các đỉnh không thể tới.",
+    "Chạy Dijkstra; chọn min theo (-dist[v], v) trên tập còn lại."
+  ],
+  "notes": [
+    "B là đỉnh duy nhất ngoài nguồn.",
+    "Khoảng cách đến 3 là 5, lớn hơn 2.",
+    "D ở xa hơn B và C hai đơn vị."
+  ],
+  "complexity": "Thời gian O(V² + E). V là số đỉnh, E là số cạnh."
+}

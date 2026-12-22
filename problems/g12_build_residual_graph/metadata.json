@@ -1,0 +1,20 @@
+{
+  "id": "G12",
+  "title": "Build Residual Graph",
+  "group": "Maximum Flow",
+  "difficulty": "Dễ",
+  "function": "build_residual_graph",
+  "description": "Hãy tạo và trả về đồ thị dư ban đầu của mạng luồng graph. Giữ nguyên mọi đỉnh và mọi cạnh, kể cả cạnh có sức chứa bằng 0. Với mỗi cạnh u → v, thêm cạnh v → u có sức chứa 0 nếu cạnh ngược chưa tồn tại. Nếu cạnh ngược đã có, giữ nguyên sức chứa của nó. Tạo dictionary mới cho từng đỉnh để kết quả độc lập với graph.",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Mạng có hướng với sức chứa nguyên không âm.",
+  "hints": [
+    "Sao chép riêng từng hàng.",
+    "Duyệt graph gốc để bổ sung cạnh vào bản sao.",
+    "Sao chép các hàng; với mỗi u→v nếu thiếu v→u thì thêm 0."
+  ],
+  "notes": [
+    "Thêm B→A bằng 0.",
+    "Ba cạnh gốc sinh ba cạnh ngược.",
+    "D có hai cạnh ngược về B và C."
+  ],
+  "complexity": "Thời gian O(V + E). V là số đỉnh, E là số cạnh."
+}

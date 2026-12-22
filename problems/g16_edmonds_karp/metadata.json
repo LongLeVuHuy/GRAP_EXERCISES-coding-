@@ -1,0 +1,20 @@
+{
+  "id": "G16",
+  "title": "Edmonds-Karp Algorithm",
+  "group": "Maximum Flow",
+  "difficulty": "Khó",
+  "function": "edmonds_karp",
+  "description": "Luồng cực đại từ source đến sink có giá trị bao nhiêu? Hãy dùng Edmonds–Karp và trả về tuple (max_flow, residual), gồm giá trị luồng cực đại và đồ thị dư cuối cùng. Khởi tạo đồ thị dư như G12. Mỗi lần tìm đường tăng luồng, dùng BFS và duyệt đỉnh kề theo nhãn tăng dần như G13. Giữ cả các cạnh có sức chứa bằng 0. Nếu không có đường tăng luồng ngay từ đầu, trả về (0, residual) với đồ thị dư ban đầu.",
+  "constraints": "Đồ thị có từ 2 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Mạng có hướng với sức chứa nguyên không âm. source và sink là hai đỉnh khác nhau.",
+  "hints": [
+    "Lặp đến khi không còn đường dương.",
+    "Kết hợp G12–G15. Đường ngược có thể hủy luồng cũ.",
+    "Khởi tạo residual; lặp BFS, lấy nút thắt, cập nhật hai chiều và cộng vào tổng; dừng khi BFS thất bại."
+  ],
+  "notes": [
+    "Đẩy hết 5 qua AB.",
+    "Đẩy 8 trực tiếp rồi thêm 2 qua đỉnh 2.",
+    "Hai nhánh qua B và C mỗi nhánh thêm 1."
+  ],
+  "complexity": "Thời gian O(V + E + VE(V² + E log V)). V là số đỉnh, E là số cạnh. Bản tham khảo lưu cả đường trong hàng đợi và sắp xếp danh sách kề khi duyệt."
+}

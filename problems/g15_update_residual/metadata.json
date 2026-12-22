@@ -1,0 +1,20 @@
+{
+  "id": "G15",
+  "title": "Update Residual Graph",
+  "group": "Maximum Flow",
+  "difficulty": "Dễ",
+  "function": "update_residual",
+  "description": "Sau khi tăng luồng thêm delta đơn vị dọc theo path, đồ thị dư thay đổi thế nào? Với mỗi bước u → v, hãy giảm residual[u][v] đi delta và tăng residual[v][u] thêm delta. Cập nhật trực tiếp residual, giữ lại các cạnh có sức chứa về 0 và giữ nguyên mọi cạnh khác. Hàm trả về None.",
+  "constraints": "Đồ thị có từ 2 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Mạng có hướng với sức chứa nguyên không âm. delta là số nguyên dương. path gồm ít nhất hai đỉnh và không lặp đỉnh. Mỗi cạnh trên đường có sức chứa dư ít nhất bằng delta và có cạnh ngược tương ứng.",
+  "hints": [
+    "Bảo toàn tổng capacity của mỗi cặp chiều.",
+    "Không tạo đồ thị thay thế.",
+    "Với từng cặp liên tiếp u,v trừ delta ở [u][v], cộng delta ở [v][u]."
+  ],
+  "notes": [
+    "Cạnh ngược B→A nhận thêm delta.",
+    "Cạnh trực tiếp 1→3 không nằm trên đường nên giữ nguyên.",
+    "AB và BD cùng giảm 1, nhánh qua C không đổi."
+  ],
+  "complexity": "Thời gian O(|path|). |path| là số đỉnh trong path."
+}

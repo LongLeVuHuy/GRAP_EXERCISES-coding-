@@ -1,0 +1,20 @@
+{
+  "id": "G06",
+  "title": "Shortest Path Via",
+  "group": "Dijkstra",
+  "difficulty": "Trung bình",
+  "function": "shortest_path_via",
+  "description": "Chi phí nhỏ nhất để đi từ start đến end và bắt buộc qua via là bao nhiêu? Hãy trả về tổng chi phí của hai chặng. Bạn có thể đi qua một đỉnh nhiều lần. Nếu không thể hoàn thành một trong hai chặng, trả về float(\"inf\").",
+  "constraints": "Đồ thị có từ 1 đến 10 đỉnh. Các nhãn đỉnh cùng kiểu int hoặc cùng kiểu str. Mỗi đỉnh là một khóa trong dictionary lồng nhau, kể cả đỉnh cô lập. Không có khuyên hay cạnh lặp. Đồ thị có hướng với trọng số nguyên không âm. via có thể trùng start hoặc end.",
+  "hints": [
+    "Tách hành trình ở via.",
+    "Cần hai nguồn khác nhau khi via khác start.",
+    "Tính d từ start và e từ via; trả d[via] + e[end]."
+  ],
+  "notes": [
+    "via là đích nên chặng cuối bằng 0.",
+    "Buộc qua 2 nên cộng 2 và 3.",
+    "Qua B mất 1 + 2 = 3."
+  ],
+  "complexity": "Thời gian O(V² + E). V là số đỉnh, E là số cạnh."
+}

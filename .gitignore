@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+*.db*
+*.log
+.env
+.instance
+__pycache__/
+.pytest_cache/
+test-results/
+*.png
+!docs/images/*.png
+local/
+*.zip
+playwright-report/
