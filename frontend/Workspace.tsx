@@ -378,7 +378,9 @@ export default function Workspace({
                       {e.explanation}
                     </div>
                   ))}
-                {tab === "Mô phỏng" && <DryRun p={p} custom={text} />}
+                {tab === "Mô phỏng" && (
+                  <DryRun p={p} custom={text} code={code} editor={ed} />
+                )}
                 {tab === "Đồ thị" && (
                   <>
                     <Select

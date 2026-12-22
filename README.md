@@ -56,6 +56,32 @@ Khi cập nhật, hãy sao lưu dữ liệu, chạy `stop.bat`, sau đó `git pu
 
 ## Mô phỏng tương tác
 
+### Chạy từng bước theo code của bạn
+
+Mở một bài luyện tập, viết Python ở khung bên phải, chọn **Mô phỏng → Chạy code của tôi**. Chọn một trong ba ví dụ hoặc dữ liệu từ **Tự tạo**. Bạn có thể thử ngay cả khi chưa giải xong bài. Lần chạy này không tính điểm và không ghi vào lịch sử nộp bài.
+
+Thử đoạn code cố tình thiếu bước duyệt tiếp ở **T01**, với ví dụ 1.
+
+```python
+def bfs(graph, start):
+    route = [start]
+    for v in graph[start]:
+        route.append(v)
+    return route
+```
+
+1. Chọn `route` ở ô **Đỉnh** rồi bấm **Tiếp**. Dòng tô vàng sắp được chạy. Mỗi bước cho biết biến nào vừa đổi.
+2. Ở bước 5, `v` là `'B'` và `route` đang là `['A', 'C']`. Bấm **Tiếp** để thấy B được thêm vào. Vì sao C lại đứng trước B? Vì sao D, E và F không xuất hiện?
+3. Chọn **Lời giải mẫu** để đối chiếu. Sửa code rồi nhấn **Chạy lại code của tôi** trên cùng dữ liệu. Với Dijkstra, thử chọn `distance` hoặc `parent` ở ô **Bảng**.
+
+<p align="center"><img src="docs/images/playback.png" width="480" alt="Chạy từng dòng BFS chưa hoàn chỉnh, tô A và C theo biến route"></p>
+
+GraphJudge chạy code trong Docker và ghi các dòng Python thực sự được thực thi. Màu đỉnh và cạnh được suy ra từ tên và cấu trúc biến. Bạn có thể tự chọn biến để tô đỉnh và bảng giá trị. Nếu thuật toán dùng cấu trúc lạ, hãy đối chiếu với bảng biến và dòng Python.
+
+Code vẫn cần đúng cú pháp, chữ ký hàm và quy tắc chạy của bài. Khi gặp ngoại lệ hoặc quá thời gian, bạn có thể xem lại các bước đã ghi. Mỗi lần chạy ghi tối đa 600 sự kiện và có giới hạn dung lượng. Dữ liệu quá lớn có thể được rút gọn. Nếu bản ghi bị cắt, hãy thử đồ thị nhỏ hơn.
+
+### Theo dõi lời giải mẫu
+
 **Thử một câu hỏi nhỏ ở G01.** Từ đỉnh 1 đến đỉnh 3 có cạnh đi thẳng trọng số 8. Nếu đi qua đỉnh 2, hai cạnh có trọng số 2 và 3. Khi nào Dijkstra phát hiện đường đi ngắn hơn?
 
 1. Mở **G01 → Mô phỏng → Ví dụ 2**. Bấm **Tiếp** đến khi khoảng cách tới đỉnh 3 bằng 8.
@@ -74,7 +100,7 @@ Khi cập nhật, hãy sao lưu dữ liệu, chạy `stop.bat`, sau đó `git pu
 | Tính liên thông sau khi xóa cạnh | MST03 |
 | Phân hoạch hai phía của lát cắt | MF03 |
 
-Cả 40 bài đều có tab **Mô phỏng** trong chế độ luyện tập. Bạn có thể chọn ba ví dụ có sẵn hoặc dùng dữ liệu từ tab **Tự tạo**. Các bước minh họa thuật toán tham khảo. Chương trình bạn viết có thể đi theo thứ tự khác. Trong giờ thi, tính năng này được ẩn.
+Cả 40 bài đều có tab **Mô phỏng** trong chế độ luyện tập. Bạn có thể chọn ba ví dụ có sẵn hoặc dùng dữ liệu từ tab **Tự tạo**. Chọn **Lời giải mẫu** hoặc **Chạy code của tôi** để so sánh trên cùng input. Trong giờ thi, tính năng này được ẩn.
 
 ## Bài tập
 

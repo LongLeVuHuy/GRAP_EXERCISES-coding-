@@ -5,6 +5,17 @@ import { SkipBack, StepBack, StepForward, Pause, Play } from "lucide-react";
 
 interface Frame {
   text: string;
+  line?: number;
+  source?: string;
+  variables?: Record<string, string>;
+  changed?: string[];
+  tracked?: string;
+  graphName?: string;
+  focus?: string;
+  missing?: string[];
+  groups?: Record<string, string[]>;
+  tables?: Record<string, Record<string, string>>;
+  scalars?: Record<string, string>;
   caption?: string;
   values?: Record<string, string>;
   matrix?: string[][];
@@ -131,10 +142,19 @@ function Snapshot({
 export default function DryRun({
   p,
   custom,
+  code,
+  editor,
 }: {
+  code?: string;
+  editor?: React.RefObject<any>;
   custom?: string;
   p: { id: string; examples: { input: string }[] };
 }) {
+  const [run, setRun] = useState<{ code: string }>();
+  const [loading, load] = useState(false);
+  const [track, setTrack] = useState("");
+  const [table, setTable] = useState("");
+  const stale = run && code !== run.code;
   const [sample, select] = useState(0);
   const [frames, setFrames] = useState<Frame[]>([]);
   const [step, seek] = useState(0);
@@ -162,17 +182,29 @@ export default function DryRun({
     play(false);
     seek(0);
     setError("");
-    api("problems/" + p.id + "/trace", { code: "", input })
+    load(true);
+    setTrack("");
+    setTable("");
+    toggle(false);
+    api("problems/" + p.id + (run ? "/playback" : "/trace"), {
+      code: run?.code ?? "",
+      input,
+    })
       .then((data) => {
-        if (live) setFrames(data);
+        if (!live) return;
+        setFrames(run ? data.frames : data);
+        if (run) setError(data.message);
       })
       .catch((e) => {
         if (live) setError(String(e));
+      })
+      .finally(() => {
+        if (live) load(false);
       });
     return () => {
       live = false;
     };
-  }, [p.id, input]);
+  }, [p.id, input, run]);
   useEffect(() => {
     if (!playing) return;
     if (step >= frames.length - 1) {
@@ -186,7 +218,67 @@ export default function DryRun({
     play(false);
     seek(index);
   };
-  const frame = frames[step];
+  const raw = frames[step];
+  const frame = React.useMemo(() => {
+    if (!run || !raw) return raw;
+    const selected = track && raw.groups?.[track];
+    const point = track && raw.scalars?.[track];
+    const values = table ? raw.tables?.[table] : raw.values;
+    return {
+      ...raw,
+      values,
+      caption: table || raw.caption,
+      nodes: raw.nodes.map(([u, state]): [string, string] => [
+        u,
+        !track
+          ? state
+          : point === u
+            ? "active"
+            : selected?.includes(u)
+              ? "seen"
+              : "normal",
+      ]),
+    };
+  }, [run, raw, track, table]);
+  useEffect(() => {
+    if (stale) play(false);
+    if (!run || stale || !frame?.line || !editor?.current) return;
+    const line = frame.line;
+    const monaco = editor.current;
+    const marks = monaco.createDecorationsCollection([
+      {
+        range: {
+          startLineNumber: line,
+          startColumn: 1,
+          endLineNumber: line,
+          endColumn: 1,
+        },
+        options: {
+          isWholeLine: true,
+          className: "running-line",
+          linesDecorationsClassName: "running-border",
+        },
+      },
+    ]);
+    monaco.revealLineInCenterIfOutsideViewport(line);
+    return () => marks.clear();
+  }, [run, stale, frame?.line, editor]);
+  const watches = React.useMemo(
+    () =>
+      [
+        ...new Set(
+          frames.flatMap((f) => [
+            ...Object.keys(f.groups ?? {}),
+            ...Object.keys(f.scalars ?? {}),
+          ]),
+        ),
+      ].filter((x) => x !== "$return"),
+    [frames],
+  );
+  const tables = React.useMemo(
+    () => [...new Set(frames.flatMap((f) => Object.keys(f.tables ?? {})))],
+    [frames],
+  );
   const next = frames[step + 1];
   const changed =
     next?.nodes
@@ -248,11 +340,37 @@ export default function DryRun({
 
   return (
     <section className="walk">
-      <h3>Mô phỏng thuật toán tham khảo</h3>
+      {editor && (
+        <div className="row wrap mode-switch">
+          <button aria-pressed={!run} onClick={() => setRun(undefined)}>
+            Lời giải mẫu
+          </button>
+          <button
+            className="primary"
+            disabled={code === undefined || (!!run && loading)}
+            onClick={() => {
+              if (draft !== input) {
+                apply(draft);
+                select(-2);
+              }
+              setRun({ code: code! });
+            }}
+          >
+            {run ? "Chạy lại code của tôi" : "Chạy code của tôi"}
+          </button>
+        </div>
+      )}
+      <h3>{run ? "Mô phỏng code của tôi" : "Mô phỏng thuật toán tham khảo"}</h3>
       <div className="walk-note">
-        Bấm vào đỉnh hoặc cạnh để xem chi tiết. Đây là các bước của lời giải
-        mẫu.
+        {run
+          ? "Dòng tô sáng sắp chạy. Xem biến thay đổi ở bước tiếp theo. Đồ thị tự nhận diện biến, bạn có thể chọn lại bên dưới."
+          : "Bấm vào đỉnh hoặc cạnh để xem chi tiết. Đây là các bước của lời giải mẫu."}
       </div>
+      {stale && (
+        <p className="amber">
+          Code đã thay đổi. Chạy lại để cập nhật các bước.
+        </p>
+      )}
       <div className="row wrap">
         <select
           aria-label="Ví dụ mô phỏng"
@@ -300,6 +418,7 @@ export default function DryRun({
             onClick={() => {
               select(-2);
               apply(draft);
+              if (run) setRun({ code: code! });
               move(0);
             }}
           >
@@ -308,9 +427,52 @@ export default function DryRun({
           <button onClick={() => choose(0)}>Dùng ví dụ 1</button>
         </div>
       </details>
-      {error && <p className="red">{error}</p>}
+      {loading && (
+        <p role="status">
+          {run ? "Đang chạy trong Docker…" : "Đang tải mô phỏng…"}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="red">
+          {error}
+        </p>
+      )}
       {frame && (
         <>
+          {run && (
+            <div className="row wrap trace-picks">
+              {!!watches.length && (
+                <label>
+                  Đỉnh{" "}
+                  <select
+                    aria-label="Biến tô đỉnh"
+                    value={track}
+                    onChange={(e) => setTrack(e.target.value)}
+                  >
+                    <option value="">Tự động</option>
+                    {watches.map((k) => (
+                      <option key={k}>{k}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {!!tables.length && (
+                <label>
+                  Bảng{" "}
+                  <select
+                    aria-label="Bảng giá trị"
+                    value={table}
+                    onChange={(e) => setTable(e.target.value)}
+                  >
+                    <option value="">Tự động</option>
+                    {tables.map((k) => (
+                      <option key={k}>{k}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
           <Snapshot
             frame={frame}
             inspect={(s) => {
@@ -328,17 +490,35 @@ export default function DryRun({
                 <span style={{ color: "#c084fc" }}>Tập T</span>
               </>
             ) : (
-              <span style={{ color: "#60a5fa" }}>Đã thăm</span>
+              (!run || frame.nodes.some((n) => n[1] === "seen")) && (
+                <span style={{ color: "#60a5fa" }}>
+                  {run ? track || frame.tracked || "Tập đỉnh" : "Đã thăm"}
+                </span>
+              )
             )}
-            <span style={{ color: colors.chosen }}>Cạnh đã chọn</span>
-            {frame.edges.some((e) => e[3] === "active") && (
-              <span style={{ color: colors.active }}>Đang xét</span>
+            {(!run || frame.edges.some((e) => e[3] === "chosen")) && (
+              <span style={{ color: colors.chosen }}>
+                {run ? "Cạnh trong biến" : "Cạnh đã chọn"}
+              </span>
             )}
-            {flow && <span style={{ color: colors.zero }}>Sức chứa 0</span>}
-            {p.id === "MST03" && (
+            {(frame.nodes.some((n) => n[1] === "active") ||
+              frame.edges.some((e) => e[3] === "active")) && (
+              <span style={{ color: colors.active }}>
+                {run ? track || frame.focus || "u, v" : "Đang xét"}
+              </span>
+            )}
+            {!run && flow && (
+              <span style={{ color: colors.zero }}>Sức chứa 0</span>
+            )}
+            {!run && p.id === "MST03" && (
               <span style={{ color: colors.removed }}>Cạnh đã xóa</span>
             )}
           </div>
+          {!!frame.missing?.length && (
+            <p className="amber">
+              Còn cạnh trỏ đến đỉnh thiếu khóa: {frame.missing.join(", ")}
+            </p>
+          )}
           {details && (
             <div role="status" className="walk-info">
               {details}
@@ -358,6 +538,7 @@ export default function DryRun({
           >
             {frame.text}
           </p>
+          {run && <code className="trace-line">{frame.source}</code>}
           <div className="row wrap">
             <button title="Reset" onClick={() => move(0)}>
               <SkipBack />
@@ -401,6 +582,27 @@ export default function DryRun({
               <StepForward />
             </button>
           </div>
+          {frame.variables && (
+            <div className="walk-data trace-vars">
+              <b>Biến tại bước này · đồ thị từ {frame.graphName}</b>
+              {Object.entries(frame.variables)
+                .sort(
+                  ([a], [b]) =>
+                    Number(frame.changed?.includes(b)) -
+                    Number(frame.changed?.includes(a)),
+                )
+                .map(([k, v]) => (
+                  <div
+                    key={k}
+                    className={frame.changed?.includes(k) ? "green" : ""}
+                  >
+                    <code>
+                      {k} = {v}
+                    </code>
+                  </div>
+                ))}
+            </div>
+          )}
           {frame.values && (
             <div className="walk-data">
               <b>{frame.caption}</b>
@@ -419,7 +621,7 @@ export default function DryRun({
                         : ""
                     }
                   >
-                    {u} · {frame.values![u]}
+                    {u} · {frame.values![u] ?? "—"}
                   </button>
                 ))}
               </div>
@@ -446,7 +648,7 @@ export default function DryRun({
               <pre>{frame.result}</pre>
             </>
           )}
-          {frames.length > 1 && (
+          {!run && frames.length > 1 && (
             <div className="walk-data">
               <label>
                 <input

@@ -647,3 +647,39 @@ aside {
   overflow: visible;
   padding: 3px 0;
 }
+.running-line {
+  background: rgba(245, 158, 11, 0.2);
+}
+.running-border {
+  border-left: 3px solid #f59e0b;
+}
+.walk .mode-switch {
+  margin: 0 0 12px;
+}
+.mode-switch button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.trace-picks {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.trace-line {
+  display: block;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  color: var(--fg);
+  background: var(--bg);
+  border-left: 3px solid var(--amber);
+  overflow-wrap: anywhere;
+}
+.trace-vars code {
+  white-space: pre-wrap;
+  font:
+    12px/1.65 "JetBrains Mono",
+    monospace;
+}
+.trace-vars div {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}

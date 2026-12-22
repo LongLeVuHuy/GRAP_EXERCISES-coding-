@@ -227,6 +227,21 @@ class Attempt(Code):
     options: Options | None = None
 
 
+@app.post("/api/problems/{p}/playback")
+def learner_steps(p: str, b: Attempt):
+    from .playback import playback
+
+    if p not in bank.problems:
+        raise HTTPException(404)
+    try:
+        return playback(p, b.code, b.input)
+    except (OSError, RuntimeError, StopIteration) as exc:
+        raise HTTPException(
+            503,
+            "Không chạy được mô phỏng. Kiểm tra Docker Desktop và chạy lại start.bat.",
+        ) from exc
+
+
 @app.post("/api/problems/{p}/trace")
 def trace_steps(p: str, b: Attempt):
     from problems.trace import trace

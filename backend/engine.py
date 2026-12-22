@@ -96,7 +96,7 @@ def inspect_code(code, template, imports=False):
         return ("PE", "Thiếu hàm " + target.name, 1)
 
 
-def run(code, name, cases, provided=""):
+def run(code, name, cases, provided="", *, tracing=False):
     tag = "gj-" + uuid.uuid4().hex
     cmd = [
         "docker",
@@ -131,10 +131,10 @@ def run(code, name, cases, provided=""):
             p.stdin.write(json.dumps(x).encode() + b"\n")
             p.stdin.flush()
 
-        send([code, name, TIME, (MEM - 16) * 1048576, SIZE, provided])
+        send([code, name, TIME, (MEM - 16) * 1048576, SIZE, provided, tracing])
         for args in cases:
             send(pack(args))
-            r = json.loads(p.stdout.readline(SIZE + 1024))
+            r = json.loads(p.stdout.readline((5 if tracing else 1) * SIZE + 1024))
             if r["status"] not in ["OK", "RE", "MLE", "TLE", "OLE"]:
                 raise ValueError()
             yield r

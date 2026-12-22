@@ -7,8 +7,8 @@
 | Kiểm tra | Kết quả |
 | --- | --- |
 | start.bat và build production | Thành công, TypeScript không báo lỗi |
-| Pytest | 217 qua, 1 cảnh báo về Starlette TestClient và httpx |
-| Playwright | 5 kịch bản qua ở 1366×768, 1600×1000, 1600×1400 và 2560×1600 |
+| Pytest | 261 qua, 1 cảnh báo về Starlette TestClient và httpx |
+| Playwright | 6 kịch bản qua ở 1366×768, 1600×1000, 1600×1400 và 2560×1600 |
 | Lời giải tham khảo trong Docker | 40/40 bài luyện tập và 6/6 biến thể đạt 100 điểm, tổng 3.800 test |
 | Đột biến chương trình trong Docker | 12/12 phiên bản sai mới và 11/11 phiên bản sai cũ bị phát hiện |
 | Dữ liệu cũ | Đối chiếu hai chiều 8 bảng người học trước và sau khởi động, không có hàng thay đổi |
@@ -42,6 +42,9 @@
 Mỗi bài mới dùng 3 Sample, 12 Basic, 20 Edge Cases, 20 Hidden, 25 Random, 10 Regression và 10 Stress. Mỗi test đúng được 1 điểm. Các bài cũ dùng 10 Basic, 10 Normal, 15 Edge Cases, 10 Random và 5 Challenge, mỗi test đúng 2 điểm. Stress Test do người học chạy riêng không tính điểm.
 
 ## Những gì đã kiểm tra
+
+- Chạy mô phỏng code trong Docker với ví dụ đầu của 40 bài. Kiểm tra riêng BFS trả sai thứ tự, ngoại lệ giữa chừng, vòng lặp vô hạn, code sửa danh sách kề, hàm phụ và bảng khoảng cách sai. Trong giờ thi, API chặn mô phỏng code cá nhân.
+- Kịch bản Playwright kiểm tra tô dòng Monaco, chọn biến, tua ngược, sửa code và chạy lại khi gặp KeyError. Đối chiếu số bài nộp trước và sau để xác nhận mô phỏng không ghi điểm.
 
 - Kiểm tra tập đỉnh, điều kiện bậc, tính liên thông và từng cạnh của đường Euler. Dùng phép liệt kê cho chu trình Hamilton, đối chiếu cây nhỏ bằng vét cạn hoặc NetworkX, kiểm tra lát cắt bằng cách liệt kê các tập chứa nguồn và loại đích. Chấp nhận đường đi, chu trình và lát cắt tối ưu khác mẫu.
 - Mỗi bài mới có kiểm thử thay đổi input, sai kiểu, thiếu return, ngoại lệ, lặp vô hạn, đệ quy vô hạn và import. Kiểm tra thời gian, bộ nhớ, đầu ra, cách ly trạng thái và dòng gây lỗi trong các bài kiểm thử runner.
