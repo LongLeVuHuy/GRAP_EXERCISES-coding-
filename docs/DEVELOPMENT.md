@@ -23,6 +23,12 @@ Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db ri
 5. backend/db.py dùng SQLAlchemy và SQLite. Chỉ hai bảng đề và bộ test được cập nhật từ mã nguồn khi nạp ứng dụng. Trong chế độ thi, nháp gắn với ID phiên, server kiểm tra thời hạn, ẩn gợi ý và chặn truy cập lời giải.
 6. `POST /api/problems/{id}/trace` phân tích input bằng cùng bộ kiểm tra literal và ràng buộc như Custom Test. `problems/trace.py` tạo trạng thái cho từng bước, chuyển G01–G16 cho `problems/classic_trace.py`. Mỗi trạng thái giữ bản chụp đỉnh, cạnh và thông tin giải thích. Bảng khoảng cách, mã thành phần, ma trận và kết quả cuối chỉ được thêm khi phù hợp. `frontend/DryRun.tsx` hiển thị độc lập trong tab Mô phỏng và trong phần lời giải. API bị khóa trong phiên thi.
 
+## Mô phỏng code của người học
+
+`POST /api/problems/{id}/playback` nhận `code` và `input` khi luyện tập. API dùng chung kiểm tra AST, dữ liệu và Docker với bộ chấm. Không gọi lời giải tham khảo hoặc ghi điểm. Sau khi nạp hàm, tiến trình con dùng `sys.settrace` ghi các sự kiện dòng, ngoại lệ và thoát hàm vào vùng nhớ riêng. Tiến trình cha đọc lại phần đã ghi ngay cả khi phải dừng tiến trình con. Đường chạy chấm điểm không bật bộ ghi.
+
+`runner/recording.py` chỉ lưu thay đổi của các biến, giới hạn 600 sự kiện và ngân sách byte theo OUTPUT_LIMIT. `backend/playback.py` khôi phục từng trạng thái, nhận diện danh sách kề, tập đỉnh, cạnh và bảng giá trị. Đầu vào mô phỏng giới hạn 60 đỉnh và 400 mục kề. Dòng Python và biến là dữ liệu ghi nhận khi chạy, còn cách tô màu chỉ là diễn giải. Dòng được đánh dấu trước khi lệnh thực thi. Các biểu thức trên cùng một dòng có thể không có bước riêng. Bật ghi có thể làm tăng thời gian chạy.
+
 ## Cấu trúc đề tổng hợp
 
 `POST /api/exams` với `{"mode":"mock","minutes":90}` tạo năm câu theo `problems.foundations.mock`. Bốn lựa chọn độc lập ở vị trí 1, 2, 4 và 5 cho 16 tổ hợp. Câu 3 phụ thuộc vào câu 1. Chế độ `custom` giữ tương thích với yêu cầu cũ và giới hạn 5 bài. Máy chủ lưu thứ tự mã câu trong phiên. Danh mục luyện tập chỉ đọc `bank.practice`. Dashboard trả thông tin biến thể đã nộp ở trường `review` để xem lại từ lịch sử.

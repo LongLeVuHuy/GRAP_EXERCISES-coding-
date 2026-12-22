@@ -35,6 +35,9 @@ def test_exam_clock(client):
         == 403
     )
     assert client.post("/api/problems/G08/solution").status_code == 403
+    assert (
+        client.post("/api/problems/G08/playback", json={"code": ""}).status_code == 403
+    )
     assert client.post("/api/problems/G08/submit", json={"code": ""}).status_code == 403
     assert "hints" not in client.get("/api/problems/G08").json()
     assert (
