@@ -17,7 +17,7 @@ Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db ri
 ## Luồng thực thi
 
 1. frontend/Workspace.tsx lưu nháp và gửi mã qua API cùng origin. backend/api.py lấy bộ test, trả ID công việc và cung cấp tiến độ. Client lấy kết quả cuối một lần qua GET /api/jobs/{id}.
-2. backend/bank.py đăng ký bài và lấy chữ ký trực tiếp từ hàm Python. G01–G16 dùng problems/reference.py và problems/generator.py. EH dùng problems/eh. MST và MF dùng problems/advanced. T, D và các biến thể X dùng problems/foundations. Hàm hỗ trợ được chọn theo mã bài trong advanced và foundations. Chỉ T01 cho phép nhập deque từ collections, được kiểm tra ở cả AST và runner.
+2. backend/bank.py đăng ký bài và lấy chữ ký trực tiếp từ hàm Python. G01–G16 dùng problems/reference.py và problems/generator.py. EH dùng problems/eh. MST và MF dùng problems/advanced. T, D, X3, X4 và X5 dùng problems/foundations. B01–B07, XM và XP dùng problems/basics. Hàm hỗ trợ được chọn theo mã bài trong advanced và foundations. Chỉ T01 và B05 cho phép nhập deque từ collections, được kiểm tra ở cả AST và runner.
 3. backend/engine.py kiểm tra AST và prototype. Docker chạy worker bằng user không phải root, tắt mạng, hệ thống tệp chỉ đọc, bỏ Linux capabilities, không mount ổ đĩa hay Docker socket. Một container chạy một lượt chấm. Mỗi test dùng tiến trình con riêng. Runner chỉ nhận code, tên hàm, giới hạn, hàm hỗ trợ được phép và từng input.
 4. runner/wire.py bảo toàn dict với khóa số, set, tuple, list, bool, None và vô cực. backend/judge.py dùng validator ở host, kiểm tra trạng thái sau khi gọi hàm, chấm từng ca, tạo dữ liệu minh họa và loại dữ liệu nhạy cảm của nhóm Hidden trước khi ghi kết quả.
 5. backend/db.py dùng SQLAlchemy và SQLite. Chỉ hai bảng đề và bộ test được cập nhật từ mã nguồn khi nạp ứng dụng. Trong chế độ thi, nháp gắn với ID phiên, server kiểm tra thời hạn, ẩn gợi ý và chặn truy cập lời giải.
@@ -31,7 +31,7 @@ Pytest dùng SQLite trong thư mục tạm. Playwright tạo tệp gj-qa-*.db ri
 
 ## Cấu trúc đề tổng hợp
 
-`POST /api/exams` với `{"mode":"mock","minutes":90}` tạo năm câu theo `problems.foundations.mock`. Bốn lựa chọn độc lập ở vị trí 1, 2, 4 và 5 cho 16 tổ hợp. Câu 3 phụ thuộc vào câu 1. Chế độ `custom` giữ tương thích với yêu cầu cũ và giới hạn 5 bài. Máy chủ lưu thứ tự mã câu trong phiên. Danh mục luyện tập chỉ đọc `bank.practice`. Dashboard trả thông tin biến thể đã nộp ở trường `review` để xem lại từ lịch sử.
+`POST /api/exams` với `{"mode":"mock","minutes":90}` tạo năm câu theo `backend.exams.ROWS`. Số lựa chọn lần lượt là 10 × 13 × 2 × 2 × 2 = 1.040. Dashboard lấy nội dung và thang điểm từ `examPlan`. Phiên thi lưu `points` theo thứ tự câu. Khi chấm xong, máy chủ tính `earned` và `total` theo thang 10. Các phiên cũ không có trọng số vẫn hiển thị điểm trung bình. Giữ X3 và X4 để có thể xem lại lịch sử. Chế độ `custom` giữ tương thích với yêu cầu cũ và giới hạn 5 bài. Máy chủ lưu thứ tự mã câu trong phiên. Danh mục luyện tập chỉ đọc `bank.practice`. Dashboard trả thông tin biến thể đã nộp ở trường `review` để xem lại từ lịch sử.
 
 ## Khởi động trên Windows
 

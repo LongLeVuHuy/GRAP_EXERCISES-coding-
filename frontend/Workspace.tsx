@@ -344,7 +344,7 @@ export default function Workspace({
                     <p>
                       Chỉ nộp hàm chính và các hàm hỗ trợ. Không dùng input(),
                       print() hay viết sẵn đáp án.{" "}
-                      {id === "T01"
+                      {["T01", "B05"].includes(id)
                         ? "Chỉ được dùng from collections import deque (có thể đặt bí danh)."
                         : "Không dùng import."}{" "}
                       {["G10", "G15", "D04", "D05", "D06"].includes(id)

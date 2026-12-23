@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("40 bài, ba nhóm mới, ẩn dữ liệu và mô phỏng", async ({
+test("47 bài, ba nhóm mới, ẩn dữ liệu và mô phỏng", async ({
   page,
   request,
 }) => {
@@ -11,7 +11,7 @@ test("40 bài, ba nhóm mới, ẩn dữ liệu và mô phỏng", async ({
   const btn = (name: string) =>
     page.getByRole("button", { name, exact: true }).first();
   await page.goto("/");
-  await expect(page.locator("tbody tr")).toHaveCount(40);
+  await expect(page.locator("tbody tr")).toHaveCount(47);
   await page.locator(".topic").filter({ hasText: "Euler & Hamilton" }).click();
   await expect(page.locator("tbody tr")).toHaveCount(5);
   await page.getByText("EH01", { exact: true }).click();

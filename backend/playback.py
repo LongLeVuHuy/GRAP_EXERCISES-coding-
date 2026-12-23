@@ -25,6 +25,10 @@ def is_vertex(x, graph):
 
 
 def base_graph(pid, args):
+    if pid.startswith("B"):
+        from problems.basics.walk import graph_for
+
+        return graph_for(pid, args)
     if "graph" in args or "residual" in args:
         return args.get("graph", args.get("residual"))
     g = {v: {} for v in next(iter(args.values()))}
@@ -48,7 +52,7 @@ def adjacency(g):
 
 def view(pid, base, local, changed):
     directed = (
-        pid.startswith(("D", "MF", "X5"))
+        pid.startswith(("D", "MF", "X5", "B04"))
         or pid.startswith("G")
         and not "G07" <= pid <= "G11"
     )
@@ -195,6 +199,15 @@ def view(pid, base, local, changed):
         },
         changed=list(changed),
     )
+    if pid == "B07":
+        for matrix in local.values():
+            if (
+                type(matrix) == list
+                and len(matrix) == len(base)
+                and all(type(row) == list and len(row) == len(base) for row in matrix)
+            ):
+                state["matrix"] = [[safe_text(v) for v in row] for row in matrix]
+                break
     if caption:
         state.update(caption=caption, values=tables[caption])
     return state

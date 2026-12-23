@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
-from . import db, bank, judge
+from . import db, bank, judge, exams
 from .db import get, rows, save, uid
 
 app = FastAPI(title="GraphJudge")
@@ -199,6 +199,7 @@ def dashboard():
     h = [r for r in history() if r["mode"] == "submit"]
     return dict(
         history=h,
+        examPlan=exams.plan,
         review=[
             public(p) for p in sorted({s["pid"] for s in h if s["pid"].startswith("X")})
         ],
@@ -394,7 +395,7 @@ def start(b: Exam):
     if b.mode == "mock":
         if b.ids or b.group or b.count != 5:
             raise ValueError("Đề tổng hợp gồm đúng 5 câu do hệ thống chọn.")
-        ids = bank.foundations.mock(random)
+        ids = exams.mock(random)
     else:
         choices = [
             p
@@ -417,6 +418,7 @@ def start(b: Exam):
         dict(
             id=k,
             mode=b.mode,
+            points=[row["points"] for row in exams.plan] if b.mode == "mock" else None,
             ids=ids,
             end=time.time() + 60 * b.minutes,
             state="running",
@@ -438,6 +440,11 @@ def mark(e):
             r = execute(p, draft(p)["code"], "submit", suites[p], {}, e["id"])
             e["scores"][p] = r["id"]
             save("exams", e["id"], e)
+        if e.get("points"):
+            scores = {
+                pid: get("submissions", e["scores"][pid])["score"] for pid in e["ids"]
+            }
+            e.update(exams.grade(e["ids"], e["points"], scores))
         e["state"] = "finished"
     except Exception:
         traceback.print_exc()

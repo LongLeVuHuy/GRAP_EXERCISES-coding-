@@ -129,7 +129,7 @@ def test_stress_large():
 
 def test_mock(client):
     bank_list = {p["id"]: p for p in client.get("/api/problems").json()}
-    assert len(bank_list) == 40
+    assert len(bank_list) == 47
     for payload in [
         dict(count=6),
         dict(ids=list(bank_list)[:6]),
@@ -166,5 +166,7 @@ def test_mock(client):
     assert {s["pid"]: s["score"] for s in data["history"]} == dict.fromkeys(
         e["ids"], 100
     )
+    assert data["exams"][0]["total"] == 10
+    assert list(data["exams"][0]["earned"].values()) == [2.5, 2.5, 2.0, 1.5, 1.5]
     assert {x["id"] for x in data["review"]} == set(e["ids"][2:])
-    assert len(client.get("/api/problems").json()) == 40
+    assert len(client.get("/api/problems").json()) == 47

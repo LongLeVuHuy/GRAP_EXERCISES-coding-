@@ -209,6 +209,10 @@ function App() {
                 <span>
                   Câu {exam.ids.indexOf(page) + 1}/5 ·{" "}
                   {exam.ids.indexOf(page) < 2 ? "Ôn tập" : "Biến thể"}
+                  {exam.points &&
+                    " · " +
+                      exam.points[exam.ids.indexOf(page)]?.toFixed(1) +
+                      " điểm"}
                 </span>
               )}
               <Select value={page} list={exam.ids} set={nav} />
@@ -652,29 +656,45 @@ function Exams({ ps, data, nav }: any) {
         {mock ? (
           <>
             <h2 className="exam-title">5 câu tăng dần độ khó</h2>
-            <ol className="exam-plan">
-              <li>
-                <b>Ôn tập</b>Duyệt đồ thị bằng BFS hoặc DFS
-              </li>
-              <li>
-                <b>Ôn tập</b>Phân loại đồ thị hoặc kiểm tra đường đi Euler
-              </li>
-              <li>
-                <b>Biến thể</b>Dùng cách duyệt còn lại để kiểm tra liên thông và
-                đường Hamilton
-              </li>
-              <li>
-                <b>Biến thể</b>Tìm đường ngắn nhất và hai cây khung bằng
-                Dijkstra, Prim, Kruskal
-              </li>
-              <li>
-                <b>Biến thể</b>Tìm luồng cực đại và lát cắt nhỏ nhất trên mạng
-                đã chỉnh
-              </li>
-            </ol>
+            <div className="table">
+              <table className="exam-plan">
+                <thead>
+                  <tr>
+                    <th>Câu</th>
+                    <th>Nội dung</th>
+                    <th>Độ khó</th>
+                    <th>Điểm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.examPlan?.map((row, i) => (
+                    <tr key={row.topic}>
+                      <td>{i + 1}</td>
+                      <td>{row.topic}</td>
+                      <td>{row.difficulty}</td>
+                      <td>{row.points.toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colSpan={3}>Tổng điểm</td>
+                    <td>
+                      {data.examPlan
+                        ?.reduce((sum, row) => sum + row.points, 0)
+                        .toFixed(1)}
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
             <p>
-              Mỗi câu chiếm 20% tổng điểm. Trong giờ thi chỉ được chạy ba ví dụ.
-              Hết giờ, hệ thống tự nộp bản nháp.
+              Câu 1 và 2 lấy nguyên đề từ kho ôn tập. Câu 3 đến 5 là biến thể.
+              Mỗi câu được tính điểm theo tỉ lệ test đúng.
+            </p>
+            <p>
+              Trong giờ thi chỉ được chạy ba ví dụ. Hết giờ, hệ thống tự nộp bản
+              nháp.
             </p>
           </>
         ) : (
@@ -748,16 +768,24 @@ function Exams({ ps, data, nav }: any) {
         const f = data.history
             .filter((s) => s.exam === e.id)
             .sort((a, b) => e.ids.indexOf(a.pid) - e.ids.indexOf(b.pid)),
-          avg = f.reduce((a, s) => a + s.score, 0) / f.length;
+          avg = f.reduce((a, s) => a + s.score, 0) / Math.max(1, f.length);
         return (
           <div className="card" key={e.id}>
             <h3>
               {e.mode === "mock" ? "Đề tổng hợp" : "Tự chọn"} · {date(e.end)} ·{" "}
-              {avg.toFixed(1)}/100 · {(avg / 10).toFixed(2)}/10
+              {e.total != null
+                ? e.total.toFixed(3).replace(/(\.\d\d)0$/, "$1") + "/10"
+                : avg.toFixed(1) + "/100 · " + (avg / 10).toFixed(2) + "/10"}
             </h3>
             {f.map((s) => (
               <button key={s.id} onClick={() => nav(s.pid, s)}>
-                {s.pid} · {s.score} điểm ·{" "}
+                {s.pid} ·{" "}
+                {e.earned
+                  ? e.earned[s.pid] +
+                    " / " +
+                    e.points[e.ids.indexOf(s.pid)].toFixed(1)
+                  : s.score}{" "}
+                điểm ·{" "}
                 {duration(
                   Object.keys(data.sessions)
                     .filter((k) => k.startsWith(e.id + s.pid))

@@ -63,6 +63,8 @@ def test_sandbox_failures(pid):
     ]:
         if pid in ("D04", "D05", "D06") and stmt in ('return "wrong"', "pass"):
             status = "WA"
+        if pid == "B05":
+            stmt = "from collections import deque\n    queue=deque()\n    " + stmt
         code = template.replace("pass", stmt) + "\ndef f():\n    f()\n"
         r = judge.grade(pid, code, suite, {})
         assert r["status"] == status, (pid, stmt, r["status"])

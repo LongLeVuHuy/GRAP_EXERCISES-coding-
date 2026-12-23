@@ -17,17 +17,6 @@ def provided(pid):
     return "\n\n".join(map(getsource, helpers.get(key(pid), [])))
 
 
-def mock(rng):
-    first = rng.choice(["T01", "T02"])
-    return [
-        first,
-        rng.choice(["T04", "T05"]),
-        "X3D" if first == "T01" else "X3B",
-        rng.choice(["X4F", "X4D"]),
-        rng.choice(["X5C", "X5B"]),
-    ]
-
-
 updates = {
     "D04": ["distance", "parent"],
     "D05": ["distance", "parent"],

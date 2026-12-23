@@ -30,7 +30,7 @@ def child(fd, out, args):
     signal.signal(signal.SIGXFSZ, signal.SIG_DFL)
     try:
         ns = {"__name__": "submission", "__builtins__": allowed.copy()}
-        if name == "bfs":
+        if name in ("bfs", "simulate_stack_queue"):
             ns["__builtins__"]["__import__"] = only_deque
         exec(helpers, ns)
         exec(program, ns)
@@ -46,6 +46,8 @@ def child(fd, out, args):
             if tracing:
                 sys.settrace(None)
         alias = isinstance(val, dict) and any(id(v) in ids for v in val.values())
+        if name == "build_adj_matrix" and type(val) == list:
+            alias = len({id(row) for row in val}) != len(val)
         data = json.dumps(
             dict(status="OK", value=pack(val), after=pack(args), alias=alias)
         )

@@ -140,7 +140,9 @@ def diff(a, b, pos=""):
 
 def validate(id, args, actual, after_args, alias=False):
     v, t = solve(id, args)
-    if providers.get(id) is foundations:
+    if providers.get(id) in (foundations, basics):
+        if id == "B07" and alias:
+            return "WA", "Các hàng của ma trận phải độc lập."
         mutable = foundations.updates.get(id, [])
         for k in args:
             if k not in mutable and (d := diff(args[k], after_args[k], k)):
@@ -280,9 +282,9 @@ for file in sorted(root.glob("g*/metadata.json")):
             )
         )
 
-from problems import eh, advanced, foundations
+from problems import eh, advanced, foundations, basics
 
-for provider in (eh, advanced, foundations):
+for provider in (eh, advanced, foundations, basics):
     for pid, item in provider.problems.items():
         if pid in problems:
             raise ValueError(f"Trùng mã {pid}")
