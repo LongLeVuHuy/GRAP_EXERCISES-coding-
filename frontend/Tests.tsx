@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState as use } from "react";
 import cytoscape from "cytoscape";
 import { api, percent, Bar, Select } from "./ui";
-const plain = (p) => /^(T|EH|X3)/.test(p.id);
+const plain = (p) => /^(T|EH|X3|XP)/.test(p.id);
 const mst = (p) =>
+  ["B06", "B07"].includes(p.id) ||
   plain(p) ||
   p.id.startsWith("X4") ||
+  p.id.startsWith("XM") ||
   ["Prim", "Kruskal", "Minimum Spanning Tree", "Euler & Hamilton"].includes(
     p.group,
   );
@@ -166,6 +168,8 @@ function components(v) {
 }
 export function Graph({ p, d }: any) {
   const [mode, M] = use("Tham khảo");
+  if (p.id.startsWith("B") && !Object.keys(d.base?.graph ?? {}).length)
+    return <p>Chọn tab Mô phỏng để xem từng bước xử lý danh sách.</p>;
   if (!d.base?.graph)
     return <p>Dữ liệu thành phần được hiển thị bằng dictionary.</p>;
   const choices = { "Đầu vào": d.base, "Tham khảo": d.ref, "Bài làm": d.user };
@@ -337,9 +341,12 @@ export function Custom({ p, text, X, run, busy, refresh, data, path }: any) {
   }
   return (
     <>
-      {!["G10", "D03", "D04", "D07"].includes(p.id) && (
-        <button onClick={() => V(!v)}>{v ? "Text Mode" : "Visual Mode"}</button>
-      )}
+      {!p.id.startsWith("B") &&
+        !["G10", "D03", "D04", "D07"].includes(p.id) && (
+          <button onClick={() => V(!v)}>
+            {v ? "Text Mode" : "Visual Mode"}
+          </button>
+        )}
       {v && <Visual {...{ p, X }} />}
       <textarea
         value={text}
@@ -634,12 +641,14 @@ function Detail({ p, d, run, jump, busy, exam, refresh, path, X, T, L }: any) {
           </button>
         </>
       )}
-      {!exam && !["G10", "D03", "D04", "D07"].includes(p.id) && (
-        <>
-          <button onClick={() => V(!visible)}>Đồ thị</button>
-          {visible && <Graph p={p} d={d} />}
-        </>
-      )}
+      {!exam &&
+        !p.id.startsWith("B") &&
+        !["G10", "D03", "D04", "D07"].includes(p.id) && (
+          <>
+            <button onClick={() => V(!visible)}>Đồ thị</button>
+            {visible && <Graph p={p} d={d} />}
+          </>
+        )}
     </>
   );
 }

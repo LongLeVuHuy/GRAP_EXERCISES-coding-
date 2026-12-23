@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
-test("Mô phỏng đủ 40 bài trước khi xem lời giải", async ({ page, request }) => {
+test("Mô phỏng đủ 47 bài trước khi xem lời giải", async ({ page, request }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const all = await (await request.get("/api/problems")).json();
-  expect(all.length).toBe(40);
+  expect(all.length).toBe(47);
   await page.setViewportSize({ width: 1600, height: 1400 });
   await page.goto("/");
   for (const p of all) {
@@ -15,7 +15,7 @@ test("Mô phỏng đủ 40 bài trước khi xem lời giải", async ({ page, r
     const range = walk.getByRole("slider");
     await range.focus();
     await range.press("End");
-    if (/^[GTD]/.test(p.id))
+    if (/^[GTDB]/.test(p.id))
       await expect(walk.getByText("Kết quả trả về")).toBeVisible();
     await walk.getByTitle("Reset", { exact: true }).click();
     await expect(range).toHaveValue("1");

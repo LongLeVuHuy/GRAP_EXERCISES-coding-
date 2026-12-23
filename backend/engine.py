@@ -22,7 +22,7 @@ def inspect_code(code, template, imports=False):
 
     def deque_import(node):
         return (
-            target.name == "bfs"
+            target.name in ("bfs", "simulate_stack_queue")
             and isinstance(node, ast.ImportFrom)
             and node.module == "collections"
             and node.level == 0

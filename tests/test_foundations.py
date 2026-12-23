@@ -5,17 +5,31 @@ import pytest
 from backend import bank, judge
 from backend.engine import inspect_code
 from problems.trace import trace
-from problems.foundations import mock, updates, funcs
+from problems.foundations import updates, funcs
+from backend.exams import mock, ROWS, grade
 
 
 def test_combinations():
     draws = {tuple(mock(Random(i))) for i in range(512)}
-    assert len(draws) == 16
+    assert len(ROWS) == 5 and [row[2] for row in ROWS] == [2.5, 2.5, 2, 1.5, 1.5]
+    assert len(draws) > 300
+    for i, (_, _, _, pool) in enumerate(ROWS):
+        assert {ids[i] for ids in draws} == set(pool)
     for ids in draws:
         assert [p in bank.practice for p in ids] == [True, True, False, False, False]
-        assert (ids[0], ids[2]) in [("T01", "X3D"), ("T02", "X3B")]
-        assert ids[1] in ("T04", "T05")
-        assert ids[3].startswith("X4") and ids[4].startswith("X5")
+        assert bank.problems[ids[0]]["difficulty"] == "Dễ"
+        assert bank.problems[ids[1]]["group"] == "Dijkstra"
+        assert (
+            ids[2].startswith("XM")
+            and ids[3].startswith("XP")
+            and ids[4].startswith("X5")
+        )
+        assert (
+            grade(ids, [r[2] for r in ROWS], dict(zip(ids, [100, 100, 80, 60, 40])))[
+                "total"
+            ]
+            == 8.1
+        )
 
 
 @pytest.mark.parametrize("pid", list(funcs))

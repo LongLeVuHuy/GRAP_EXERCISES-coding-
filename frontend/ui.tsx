@@ -49,6 +49,7 @@ export const groups = [
   "Minimum Spanning Tree",
   "Maximum Flow & Minimum Cut",
   "Duyệt đồ thị & Euler",
+  "Lý thuyết đồ thị",
 ];
 export const duration = (s: number) =>
   [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]

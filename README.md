@@ -1,6 +1,6 @@
 # GraphJudge
 
-**40 bài tập · 40 mô phỏng tương tác · 3.200 ca kiểm thử luyện tập · 16 tổ hợp đề thi · Python · Windows 11**
+**47 bài tập · 47 mô phỏng tương tác · 3.900 ca kiểm thử luyện tập · 1.040 tổ hợp đề thi · Python · Windows 11**
 
 Chào bạn, mình là **Long**, đến từ Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. GraphJudge là dự án mình làm theo cách *vibe coding* để hỗ trợ việc học Lý thuyết đồ thị. Mình muốn có một nơi để vừa viết Python, vừa nhìn thấy thuật toán thay đổi đồ thị sau mỗi bước. Hy vọng bạn cũng sẽ dùng nó để thử một ý tưởng, tìm ra chỗ sai và tự giải thích vì sao lời giải đúng.
 
@@ -100,12 +100,13 @@ Code vẫn cần đúng cú pháp, chữ ký hàm và quy tắc chạy của bà
 | Tính liên thông sau khi xóa cạnh | MST03 |
 | Phân hoạch hai phía của lát cắt | MF03 |
 
-Cả 40 bài đều có tab **Mô phỏng** trong chế độ luyện tập. Bạn có thể chọn ba ví dụ có sẵn hoặc dùng dữ liệu từ tab **Tự tạo**. Chọn **Lời giải mẫu** hoặc **Chạy code của tôi** để so sánh trên cùng input. Trong giờ thi, tính năng này được ẩn.
+Cả 47 bài đều có tab **Mô phỏng** trong chế độ luyện tập. Bạn có thể chọn ba ví dụ có sẵn hoặc dùng dữ liệu từ tab **Tự tạo**. Chọn **Lời giải mẫu** hoặc **Chạy code của tôi** để so sánh trên cùng input. Trong giờ thi, tính năng này được ẩn.
 
 ## Bài tập
 
 | Nhóm | Mã | Nội dung |
 | --- | --- | --- |
+| Lý thuyết đồ thị | B01–B07 | Loại nhãn trùng, phép toán tập hợp, đếm tần suất, sắp xếp cạnh, stack và queue, danh sách kề và ma trận kề |
 | Duyệt đồ thị & Euler | T01–T05 | BFS, DFS, kiểm tra liên thông, phân loại đồ thị Euler và kiểm tra đường đi Euler |
 | Dijkstra cơ bản | D01–D08 | Chi phí đường đi, khởi tạo, chọn đỉnh, nới lỏng, chạy một bước, truy vết và ghép thành thuật toán hoàn chỉnh |
 | Dijkstra | G01–G06 | Đường ngắn nhất, giới hạn khoảng cách, tìm đích và ma trận khoảng cách |
@@ -116,12 +117,14 @@ Cả 40 bài đều có tab **Mô phỏng** trong chế độ luyện tập. B�
 | Minimum Spanning Tree | MST01–MST03 | Kiểm tra cây khung, tính tối ưu và tác động khi xóa cạnh |
 | Maximum Flow & Minimum Cut | MF01–MF03 | Tập đỉnh đến được, sức chứa lát cắt và lát cắt nhỏ nhất |
 
+**Mới bắt đầu?** Làm B01–B03 để luyện cách xử lý nhãn, B04 để sắp xếp cạnh, rồi B05 để so sánh ngăn xếp và hàng đợi. B05 yêu cầu dùng `list` và `collections.deque`. Với B06–B07, thử giữ nguyên danh sách cạnh và đổi thứ tự đỉnh. Quan sát hàng nào của ma trận thay đổi.
+
 Mới học Euler và Hamilton? Bắt đầu với **EH01** rồi chuyển sang **EH02**. Quan sát điều gì được phép lặp lại khi đề yêu cầu đi qua từng cạnh hoặc từng đỉnh.
 
 ## Luyện tập
 
 1. Vào **Kho bài tập**, tìm mã hoặc chọn thẻ thuật toán. Nhấn ngôi sao để đánh dấu bài cần ôn.
-2. Đọc đề và giữ nguyên tên hàm, tên tham số, thứ tự tham số. Chỉ nộp định nghĩa hàm. Dùng `return` để trả kết quả. Không dùng `input()` hoặc `print()`. Chỉ T01 cho phép `from collections import deque`, kể cả khi đặt bí danh. Giữ nguyên đầu vào trừ khi đề yêu cầu cập nhật tại chỗ ở D04–D06, G10 hoặc G15.
+2. Đọc đề và giữ nguyên tên hàm, tên tham số, thứ tự tham số. Chỉ nộp định nghĩa hàm. Dùng `return` để trả kết quả. Không dùng `input()` hoặc `print()`. Chỉ T01 và B05 cho phép `from collections import deque`, kể cả khi đặt bí danh. Giữ nguyên đầu vào trừ khi đề yêu cầu cập nhật tại chỗ ở D04–D06, G10 hoặc G15.
 3. Nhấn **Run Code** để chạy ba ví dụ. Nhấn **Submit** khi muốn chấm toàn bộ đề.
 4. Trong **Kết quả**, chọn bộ lọc **Sai** và mở một dòng công khai. Đối chiếu input, kết quả và phản hồi. Chọn **Run This Test** để thử lại hoặc **Add to Custom Tests** để giữ ca đó.
 5. Dùng **Lịch sử** trong bài để khôi phục code cũ hoặc đánh dấu hai lần nộp và xem phần khác biệt.
@@ -159,21 +162,22 @@ path = [1, 2, 3]
 
 ## Thi thử
 
-Chọn **Thi thử → Đề tổng hợp**, đặt thời gian từ 30 đến 120 phút rồi nhấn **Bắt đầu thi**. Mặc định là 90 phút. Mỗi đề có đúng **2 câu giữ nguyên từ kho ôn tập và 3 câu biến thể**. Hệ thống bốc ngẫu nhiên trong 16 tổ hợp, nên bạn có thể gặp lại một đề.
+Chọn **Thi thử → Đề tổng hợp**, đặt thời gian từ 30 đến 120 phút rồi nhấn **Bắt đầu thi**. Mặc định là 90 phút. Mỗi đề có đúng **2 câu giữ nguyên từ kho ôn tập và 3 câu biến thể**. Hệ thống bốc ngẫu nhiên trong 1.040 tổ hợp, nên bạn có thể gặp lại một đề.
 
 ![Màn hình chọn đề thi tổng hợp và thời lượng](docs/images/mock.png)
 
-| Câu | Dạng bài | Bạn cần làm gì? |
-| --- | --- | --- |
-| 1 | Ôn tập · T01 hoặc T02 | Duyệt từ một đỉnh bằng BFS hoặc DFS theo thứ tự nhãn tăng dần. |
-| 2 | Ôn tập · T04 hoặc T05 | Phân loại đồ thị Euler hoặc kiểm tra một đường đi có dùng đúng mỗi cạnh một lần. |
-| 3 | Biến thể · X3B hoặc X3D | Dùng cách duyệt còn lại ở câu 1, kiểm tra có thăm đủ mọi đỉnh và thứ tự đó có tạo thành đường Hamilton. |
-| 4 | Biến thể · X4F hoặc X4D | Lọc cạnh theo ngưỡng hoặc bỏ đường trực tiếp. Tính khoảng cách Dijkstra và xuất cây khung theo cả Prim lẫn Kruskal. |
-| 5 | Biến thể · X5C hoặc X5B | Giới hạn sức chứa hoặc bỏ cung trực tiếp. Tìm luồng cực đại, phía nguồn của lát cắt nhỏ nhất và các cung qua lát cắt. |
+| Câu | Nội dung | Độ khó | Điểm | Nguồn |
+| ---: | --- | --- | ---: | --- |
+| 1 | Lý thuyết đồ thị | Dễ | 2.5 | Giữ nguyên một bài B01–B07 hoặc T01–T03 |
+| 2 | Đường đi ngắn nhất | Dễ – Trung bình | 2.5 | Giữ nguyên một bài D01–D07 hoặc G01–G06 |
+| 3 | Cây khung nhỏ nhất | Trung bình | 2.0 | Tìm cây khung khi giới hạn hoặc cấm một mức trọng số |
+| 4 | Đường đi và chu trình | Khá | 1.5 | Kiểm tra đồng thời điều kiện Euler và Hamilton cho đường đi hoặc chu trình |
+| 5 | Luồng cực đại | Khó | 1.5 | Giới hạn sức chứa hoặc bỏ cung trực tiếp, tìm luồng cực đại và lát cắt nhỏ nhất |
+| | **Tổng điểm** | | **10.0** | |
 
 **Trong giờ thi**, dùng danh sách mã câu ở đầu trang để chuyển bài. Mỗi câu có nháp riêng. Bạn chỉ được chạy ba ví dụ. Gợi ý, lời giải và mô phỏng được ẩn. Đồng hồ vẫn chạy khi tải lại trang. Khi hết giờ, máy chủ chấm bản nháp đã lưu. Nếu máy chủ đang tắt, việc chấm sẽ tiếp tục khi mở lại.
 
-**Sau khi nộp**, mỗi câu đóng góp 20% điểm đề tổng hợp. Ví dụ, các điểm 100, 100, 80, 60, 40 cho kết quả 76/100, tương đương 7,6/10. Mở lại **Thi thử** và nhấn từng câu để xem kết quả và mô phỏng. Sáu biến thể có thêm 600 ca kiểm thử riêng, tách khỏi 40 bài luyện tập.
+**Sau khi nộp**, mỗi câu nhận số điểm bằng điểm tối đa nhân với tỉ lệ test đúng. Nếu năm câu lần lượt đạt 100%, 100%, 80%, 60% và 40%, tổng điểm là **2,5 + 2,5 + 1,6 + 0,9 + 0,6 = 8,1/10**. Mở **Thi thử** để xem điểm từng câu và nhấn vào câu muốn xem lại. Các phiên thi trước lần cập nhật này giữ nguyên cách tính điểm cũ.
 
 Nếu chỉ muốn ôn một chủ đề, chọn **Tự chọn** rồi đánh dấu từ 1 đến 5 bài. Để trống danh sách và chọn số lượng để bốc ngẫu nhiên trong nhóm. Chỉ **Đề tổng hợp** bảo đảm bao quát tất cả các nhóm kiến thức.
 
@@ -204,6 +208,7 @@ GraphJudge/
 │   ├── g01_…      16 thư mục đề G01–G16
 │   ├── eh/        Euler và Hamilton
 │   ├── advanced/  MST và Maximum Flow & Minimum Cut
+│   ├── basics/    B01–B07 và biến thể cây khung, đường đi và chu trình
 │   └── foundations/  Duyệt đồ thị, Euler, Dijkstra và biến thể thi thử
 ├── runner/        Dockerfile, tiến trình Linux và mã hóa kiểu Python
 ├── scripts/       Khởi động, chuẩn bị thư viện và đóng gói tài nguyên offline

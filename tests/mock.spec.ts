@@ -10,7 +10,15 @@ test("Đề tổng hợp, chấm đủ 5 câu và xem lại biến thể", async
     page.getByRole("button", { name, exact: true }).first();
   await page.goto("/");
   await btn("Thi thử").click();
-  await expect(page.locator(".exam-plan li")).toHaveCount(5);
+  await expect(page.locator(".exam-plan tbody tr")).toHaveCount(5);
+  await expect(page.locator(".exam-plan tbody td:last-child")).toHaveText([
+    "2.5",
+    "2.5",
+    "2.0",
+    "1.5",
+    "1.5",
+  ]);
+  await expect(page.locator(".exam-plan tfoot")).toContainText("10.0");
   await page
     .locator("main .card")
     .first()
@@ -24,6 +32,8 @@ test("Đề tổng hợp, chấm đủ 5 câu và xem lại biến thể", async
   await expect(page.locator("header")).toContainText("Câu 1/5");
   const exam = (await (await request.get("/api/health")).json()).exam;
   expect(exam.ids).toHaveLength(5);
+  expect(exam.points).toEqual([2.5, 2.5, 2, 1.5, 1.5]);
+  await expect(page.locator("header")).toContainText("2.5 điểm");
   await page.locator("header select").selectOption(exam.ids[4]);
   await page.reload();
   await expect(page.locator("header")).toContainText("Câu 5/5");
@@ -35,6 +45,7 @@ test("Đề tổng hợp, chấm đủ 5 câu và xem lại biến thể", async
     .getByRole("button", { name: new RegExp(exam.ids[4] + " ·") })
     .first();
   await expect(score).toBeVisible({ timeout: 45000 });
+  await expect(score).toContainText("0 / 1.5 điểm");
   await score.click();
   await expect(page.locator("header")).toContainText(exam.ids[4]);
   await btn("Mô phỏng").click();

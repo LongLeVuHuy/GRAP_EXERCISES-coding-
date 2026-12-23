@@ -30,7 +30,7 @@ def trace(pid, args):
         matrix=None,
     ):
         # Snapshot mutable structures immediately. Vertex labels stay strings in the UI.
-        directed = pid.startswith(("MF", "D", "X5")) or (
+        directed = pid.startswith(("MF", "D", "X5", "B04")) or (
             pid.startswith("G") and not "G07" <= pid <= "G11"
         )
         selected = set(chosen)
@@ -73,7 +73,12 @@ def trace(pid, args):
             ]
         frames.append(state)
 
-    if pid.startswith(("D", "T", "X")):
+    if pid.startswith(("B", "XM", "XP")):
+        from .basics.walk import walk
+
+        result = walk(pid, args, frame)
+        frames[-1]["result"] = result
+    elif pid.startswith(("D", "T", "X")):
         from .foundations.walk import walk
 
         result = walk(pid, args, frame)

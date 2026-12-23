@@ -88,7 +88,11 @@ def diff(a, b, path="result"):
 
 def visual(pid, args, val, after):
     g = next(iter(args.values()))
-    if pid == "G10":
+    if pid in ("B04", "B06", "B07"):
+        from problems.basics.walk import graph_for
+
+        g = graph_for(pid, args)
+    if pid == "G10" or type(g) == list:
         return {}
     edges = []
     cost = None
@@ -139,7 +143,7 @@ def visual(pid, args, val, after):
                 str(k): (
                     {str(v): "" for v in d}
                     if isinstance(d, list)
-                    else {str(v): str(w) for v, w in d.items()}
+                    else {str(v): "" if w is None else str(w) for v, w in d.items()}
                 )
                 for k, d in g.items()
             },
@@ -161,7 +165,9 @@ def preview(pid, args):
         input=show(args),
         expected=repr(e)
         + ("\n" + show(a) if pid in ("G10", "G15", "D04", "D05", "D06") else ""),
-        base=visual("G00" if pid != "G10" else pid, args, None, args),
+        base=visual(
+            pid if pid == "G10" or pid.startswith("B") else "G00", args, None, args
+        ),
         ref=visual(pid, args, e, a),
     )
 
@@ -218,7 +224,7 @@ def diagnose(pid, c, r):
     g = next(iter(args.values()))
     if c["group"] == "Edge Cases":
         tags.append("Điều kiện biên")
-    if all(isinstance(row, dict) for row in g.values()):
+    if isinstance(g, dict) and all(isinstance(row, dict) for row in g.values()):
         weights = [w for row in g.values() for w in row.values()]
         if 0 in weights and pid < "G12":
             tags.append("Cạnh trọng số 0")
@@ -308,6 +314,20 @@ def diagnose(pid, c, r):
 def grade(pid, code, cases, progress, imports=False):
     t = bank.problems[pid]["template"]
     err = inspect_code(code, t, imports)
+    if not err and pid == "B05":
+        tree = ast.parse(code)
+        names = {
+            n.names[0].asname or "deque"
+            for n in ast.walk(tree)
+            if isinstance(n, ast.ImportFrom)
+        }
+        if not any(
+            isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Name)
+            and n.func.id in names
+            for n in ast.walk(tree)
+        ):
+            err = ("RV", "B05 yêu cầu tạo hàng đợi bằng deque từ collections.", 1)
     if err:
         return dict(
             status=err[0],
@@ -356,6 +376,24 @@ def grade(pid, code, cases, progress, imports=False):
 
 
 def shrink(pid, code, args, status, imports):
+    if isinstance(next(iter(args.values())), list):
+        for key, values in args.items():
+            for i in reversed(range(min(5, len(values)))):
+                smaller = {**args, key: args[key][:i] + args[key][i + 1 :]}
+                try:
+                    bank.check(pid, smaller)
+                except ValueError:
+                    continue
+                c = dict(
+                    args=smaller,
+                    name="Thu nhỏ",
+                    purpose="danh sách",
+                    group="Custom",
+                    seed=None,
+                )
+                if grade(pid, code, [c], {}, imports)["status"] == status:
+                    args = smaller
+        return show(args)
     for k in list(next(iter(args.values())))[:5]:
         key = next(iter(args))
         g = args[key]
